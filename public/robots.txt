@@ -1,0 +1,41 @@
+# robots.txt — https://sparkofspike.github.io/robots.txt
+# 本站欢迎搜索引擎与生成式引擎（AI）抓取。以下为显式声明，与 "User-agent: *" 等效。
+
+User-agent: *
+Allow: /
+
+# 主流搜索 / 生成式引擎抓取器（显式允许，便于审计）
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://sparkofspike.github.io/sitemap.xml

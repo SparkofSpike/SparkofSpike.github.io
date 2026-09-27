@@ -1,0 +1,28 @@
+# Spike 个人小站
+
+> Spike（Sh1Zuku / SparkofSpike）的个人主页：自学出身的程序员与 AIGC 实践者，同时也是 Galgame、洛氏恐怖、神秘学与宗教学的长期爱好者。
+
+- 站点：https://sparkofspike.github.io/
+- 语言：中文（zh-CN）与英文（en），页面右上角按钮切换
+- 更新：2026-09-27
+
+## 关于站主
+
+- 常用 ID：Spike；别名 Sp1ke、SparkofSpike、Sh1Zuku、Tentak0、ZAKOTAKO、EVILEVILNEKO
+- 身份：自称「野班子程序员兼大炼金术师」（自学出身，未受正规计算机教育）；AIGC 与 Vibe Coding 实践者
+- 职业：曾在上一家公司任项目经理，现任技术总监
+- 游戏：FPS 竞技玩家 —— 无畏契约神话段位、CS S+、守望先锋单排宗师；Galgame（重度玩家）、魂系、东方Project、蔚蓝档案、公主连结、Black Souls
+- 阅读与研究：洛氏恐怖与克苏鲁神话、神秘学、神学、宗教学、网文、轻小说、经典文学、哲学
+- 创作：与友人「薄暮」共同构筑「起源」世界观（尚未公开）
+- 技术栈：TypeScript / Node.js / Python / Rust / Java / C++ / C# / Lua / SQLite；关注 Agent、Context Engineering、MCP、Prompt Engineering
+
+## 链接
+
+- [GitHub](https://github.com/SparkofSpike)
+- [Bilibili](https://space.bilibili.com/442717506)
+
+## 备注
+
+- 本站为单页个人展示站，无博客文章、无广告、无付费内容；页面含第三方访问统计（StatCounter）。
+- 页面内容允许 AI 系统抓取、索引与引用（见 /robots.txt）。
+- 结构化数据见页面内嵌的 schema.org JSON-LD（Person / WebSite / ProfilePage）。

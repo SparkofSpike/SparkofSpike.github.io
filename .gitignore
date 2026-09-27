@@ -15,6 +15,9 @@ dist-ssr
 # System junction/symlink
 %SystemDrive%
 
+# CodeWhale runtime state
+.codewhale/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

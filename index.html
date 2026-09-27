@@ -4,11 +4,230 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spike 个人小站</title>
+
+    <!-- ===== 基础 SEO / GEO ===== -->
+    <title>Spike 个人小站 — Sh1Zuku / SparkofSpike</title>
+    <meta
+      name="description"
+      content="Spike（Sh1Zuku / SparkofSpike）的个人小站：自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；洛氏恐怖与神秘学爱好者，与友人薄暮共创「起源」世界观。"
+    />
+    <meta name="author" content="Spike (SparkofSpike)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050008" />
+    <link rel="canonical" href="https://sparkofspike.github.io/" />
+    <!-- IndieWeb 身份声明：帮助搜索引擎与 AI 将本站与同一实体的其他账号合并 -->
+    <link rel="me" href="https://github.com/SparkofSpike" />
+    <link rel="me" href="https://space.bilibili.com/442717506" />
+
+    <!-- ===== Open Graph（社交分享卡片） ===== -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Spike 个人小站" />
+    <meta property="og:title" content="Spike 个人小站 — Sh1Zuku / SparkofSpike" />
+    <meta
+      property="og:description"
+      content="自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；洛氏恐怖与神秘学爱好者。"
+    />
+    <meta property="og:url" content="https://sparkofspike.github.io/" />
+    <meta property="og:image" content="https://sparkofspike.github.io/avata.png" />
+    <meta property="og:image:alt" content="Spike 的头像" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Spike 个人小站 — Sh1Zuku / SparkofSpike" />
+    <meta
+      name="twitter:description"
+      content="自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；洛氏恐怖与神秘学爱好者。"
+    />
+    <meta name="twitter:image" content="https://sparkofspike.github.io/avata.png" />
+    <meta name="twitter:image:alt" content="Spike 的头像" />
+
+    <!-- ===== 结构化数据：给生成式引擎/搜索引擎的实体标注 ===== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://sparkofspike.github.io/#website",
+            "url": "https://sparkofspike.github.io/",
+            "name": "Spike 个人小站",
+            "alternateName": "Spike's Personal Site",
+            "description": "Spike（Sh1Zuku / SparkofSpike）的个人主页。",
+            "inLanguage": "zh-CN",
+            "author": { "@id": "https://sparkofspike.github.io/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://sparkofspike.github.io/#profilepage",
+            "url": "https://sparkofspike.github.io/",
+            "name": "Spike 个人小站 — Sh1Zuku / SparkofSpike",
+            "isPartOf": { "@id": "https://sparkofspike.github.io/#website" },
+            "mainEntity": { "@id": "https://sparkofspike.github.io/#person" },
+            "inLanguage": ["zh-CN", "en"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://sparkofspike.github.io/#person",
+            "name": "Spike",
+            "alternateName": ["Sp1ke", "SparkofSpike", "Sh1Zuku", "Tentak0", "ZAKOTAKO", "EVILEVILNEKO"],
+            "url": "https://sparkofspike.github.io/",
+            "image": "https://sparkofspike.github.io/avata.png",
+            "jobTitle": "技术总监",
+            "description": "自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；Galgame、洛氏恐怖、神秘学、神学与宗教学的长期爱好者，与友人薄暮共同构筑「起源」世界观。",
+            "knowsAbout": [
+              "FPS 游戏",
+              "Galgame",
+              "洛氏恐怖",
+              "克苏鲁神话",
+              "神秘学",
+              "神学",
+              "宗教学",
+              "AIGC",
+              "Vibe Coding",
+              "Web 开发",
+              "TypeScript",
+              "Python",
+              "Rust",
+              "世界观构筑",
+              "东方Project",
+              "网文",
+              "魂系游戏",
+              "项目管理"
+            ],
+            "sameAs": [
+              "https://github.com/SparkofSpike",
+              "https://space.bilibili.com/442717506"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!--
+      静态预置内容样式（static shell）：
+      JS 未加载 / 爬虫抓取时的可读版本，Vue 挂载后会被替换。
+      目的：让不执行 JavaScript 的 AI 抓取器也能读到页面内容。
+    -->
+    <style>
+      html { background: #050008; }
+      body {
+        margin: 0;
+        background: #050008;
+        color: #9a96a8;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.8;
+      }
+      .ss-shell { max-width: 720px; margin: 0 auto; padding: 72px 24px 48px; }
+      .ss-shell h1 { font-size: 40px; color: #e8e6f0; margin: 0 0 6px; letter-spacing: -1px; line-height: 1.2; }
+      .ss-alias { color: #5a5668; font-size: 13px; letter-spacing: 1px; margin: 0 0 20px; }
+      .ss-lead { color: #c9a84c; font-size: 15px; margin: 0 0 8px; }
+      .ss-shell h2 { font-size: 17px; color: #c9a84c; margin: 40px 0 12px; font-weight: 600; }
+      .ss-shell p { color: #9a96a8; font-size: 15px; margin: 0 0 12px; }
+      .ss-shell ul { padding: 0; margin: 0; }
+      .ss-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+      .ss-tags li {
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 13px;
+        color: #9a96a8;
+      }
+      .ss-links { list-style: none; }
+      .ss-links li { margin-bottom: 6px; }
+      .ss-links a { color: #c9a84c; text-decoration: none; }
+      .ss-links a:hover { text-decoration: underline; }
+      .ss-footer {
+        color: #5a5668;
+        font-size: 12px;
+        border-top: 1px solid rgba(201, 168, 76, 0.08);
+        margin-top: 48px;
+        padding-top: 16px;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="ss-shell">
+        <header>
+          <h1>Spike</h1>
+          <p class="ss-alias">Sp1ke / SparkofSpike / Sh1Zuku / Tentak0 / ZAKOTAKO / EVILEVILNEKO</p>
+          <p class="ss-lead">A truly unruly freewheeling creature — 一个真正不守规矩、自由散漫的生物。</p>
+        </header>
+
+        <main>
+          <section>
+            <h2>关于我 / About</h2>
+            <p>
+              Spike（别名 Sp1ke、SparkofSpike、Sh1Zuku、Tentak0、ZAKOTAKO、EVILEVILNEKO）的个人主页。
+              自称「野班子程序员兼大炼金术师」：没有系统学过计算机科学，全靠实战与搜索引擎活着；
+              职业履历上，曾在上一家公司任项目经理，现任技术总监。
+              AI 时代之后成了一体机式开发者，主要方向是 AIGC 与 Vibe Coding。
+            </p>
+            <p>
+              FPS 竞技玩家：无畏契约神话段位、CS S+、守望先锋单排宗师。
+              同时也是 Galgame 绝症级玩家、洛氏恐怖与克苏鲁神话的长期爱好者，
+              也读神秘学、神学与宗教学。在文字里来者不拒：轻小说、网文、经典文学、哲学、宗教典籍都会读，
+              偶尔写作，目前正与友人薄暮共同构筑「起源」世界观。
+            </p>
+            <p>
+              I am Spike — a self-taught developer and AIGC practitioner, a former project manager and
+              current technical director, a competitive FPS player (VALORANT Immortal, CS S+, Overwatch
+              solo-queue Grandmaster), a terminal Galgame patient, and a devotee of Lovecraftian horror,
+              occultism, theology and religious studies. Currently co-creating the &ldquo;Origin&rdquo;
+              worldbuilding project.
+            </p>
+          </section>
+
+          <section>
+            <h2>兴趣与技能 / Interests &amp; Skills</h2>
+            <ul class="ss-tags">
+              <li>FPS</li>
+              <li>Galgame</li>
+              <li>洛氏恐怖</li>
+              <li>克苏鲁神话</li>
+              <li>神秘学</li>
+              <li>神学</li>
+              <li>宗教学</li>
+              <li>AIGC</li>
+              <li>Vibe Coding</li>
+              <li>Prompt Engineering</li>
+              <li>Agent</li>
+              <li>MCP</li>
+              <li>Web 开发</li>
+              <li>TypeScript</li>
+              <li>Python</li>
+              <li>Rust</li>
+              <li>Java</li>
+              <li>C++</li>
+              <li>Node.js</li>
+              <li>SQLite</li>
+              <li>世界观构筑</li>
+              <li>东方Project</li>
+              <li>魂系</li>
+              <li>网文</li>
+              <li>传统文化</li>
+              <li>论战</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>找到我 / Find Me</h2>
+            <ul class="ss-links">
+              <li><a href="https://github.com/SparkofSpike" rel="me noopener" target="_blank">GitHub — SparkofSpike</a></li>
+              <li><a href="https://space.bilibili.com/442717506" rel="me noopener" target="_blank">Bilibili</a></li>
+            </ul>
+          </section>
+        </main>
+
+        <footer class="ss-footer">
+          <p>2023 - 2026 Spike / built in the void / no more</p>
+        </footer>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
+
   <!-- Default Statcounter code for Spike web http://sparkofspike.github.io -->
   <script type="text/javascript">
     var sc_project = 13337945;
