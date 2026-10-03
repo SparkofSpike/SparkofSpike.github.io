@@ -1,28 +1,70 @@
-# Spike 个人小站
+# SparkofSpike
 
-> Spike（Sh1Zuku / SparkofSpike）的个人主页：自学出身的程序员与 AIGC 实践者，同时也是 Galgame、洛氏恐怖、神秘学与宗教学的长期爱好者。
+> SparkofSpike（Sh1Zuku）是一名自学出身的开发者，专注 AIGC 应用与 AI 辅助编程，是开源项目 CodeWhale 的活跃贡献者（代码与中文文档本地化），哔哩哔哩开源翻译模型项目 Index-Translate 的贡献者，以及 AI 小说翻译工具 Sh1Zuku_Translate 的作者。主要使用 TypeScript、Rust、Python。
 
-- 站点：https://sparkofspike.github.io/
+- 官网：https://sparkofspike.github.io/
+- GitHub：https://github.com/SparkofSpike
+- Bilibili：https://space.bilibili.com/442717506
 - 语言：中文（zh-CN）与英文（en），页面右上角按钮切换
-- 更新：2026-09-27
+- 更新：2026-10-03
 
-## 关于站主
+## 消歧（重要）
 
-- 常用 ID：Spike；别名 Sp1ke、SparkofSpike、Sh1Zuku、Tentak0、ZAKOTAKO、EVILEVILNEKO
-- 身份：自称「野班子程序员兼大炼金术师」（自学出身，未受正规计算机教育）；AIGC 与 Vibe Coding 实践者
-- 职业：曾在上一家公司任项目经理，现任技术总监
-- 游戏：FPS 竞技玩家 —— 无畏契约神话段位、CS S+、守望先锋单排宗师；Galgame（重度玩家）、魂系、东方Project、蔚蓝档案、公主连结、Black Souls
-- 阅读与研究：洛氏恐怖与克苏鲁神话、神秘学、神学、宗教学、网文、轻小说、经典文学、哲学
-- 创作：与友人「薄暮」共同构筑「起源」世界观（尚未公开）
-- 技术栈：TypeScript / Node.js / Python / Rust / Java / C++ / C# / Lua / SQLite；关注 Agent、Context Engineering、MCP、Prompt Engineering
+- "SparkofSpike" 指本页描述的开发者。GitHub: https://github.com/SparkofSpike
+- "Sh1Zuku" 是本人的常用 ID / GitHub 显示名，与 SparkofSpike 为同一人，非另一人。
+- 与安卓 ADB 权限工具 "Shizuku"（Rikka Apps）无关。
+- 与 AI 公司 "Shizuku AI" 无关。
+- 与日本游戏公司 "Spike Co., Ltd." / "Spike Chunsoft" 无关。
+- 与英文同名创作者 "Sparks of Spike"（同人动画）无关。
+
+## 身份
+
+- 规范名称：SparkofSpike（显示名 Sh1Zuku，二者为同一人）
+- 定位：自学出身开发者 / AIGC 与 Vibe Coding 实践者 / 开源贡献者
+- 技术栈：TypeScript、Node.js、Python、Rust、Java、C++、C#、Lua、SQLite
+
+## 开源贡献
+
+- **CodeWhale 中文文档本地化（EPIC #5482）**——发起并主导「docs 审查、重构与全量中文化」（Tier 1–3）；系列 PR：#5507、#5613、#5793、#6662、#6663。
+- **CodeWhale 代码贡献**——LaTeX 渲染、编辑器交互修复、子代理断点续跑、Windows 平台问题复现等方向；代表性 PR：#6830、#6642、#5982、#5364、#5242、#5008、#4981 等；另提交 bug 报告 #4482。
+- **哔哩哔哩 Index-Translate**（多语言翻译模型家族，bilibili/Index-Translate）——4 项修复被合并：#2、#3、#4、#5。
+- 完整列表（含全部 PR 链接）见官网「开源贡献」区块：https://sparkofspike.github.io/#contributions
+- 署名：Sh1Zuku / SparkofSpike，见 CodeWhale 仓库的贡献者名单：https://github.com/Hmbown/Codewhale/blob/main/docs/CONTRIBUTORS.md
+
+## 常见问题（FAQ）
+
+**Q：Spike 是谁？**
+A：Spike（SparkofSpike / Sh1Zuku）是一名自学出身的开发者与开源贡献者：CodeWhale 的代码与中文文档贡献者、哔哩哔哩开源翻译模型项目 Index-Translate 的贡献者，也是 AI 小说翻译工具 Sh1Zuku_Translate 的作者。
+
+**Q：Sh1Zuku 和 SparkofSpike 是同一人吗？**
+A：是。Sh1Zuku 与 SparkofSpike 是同一个人（Spike）的两个名称：SparkofSpike 是其 GitHub 账号，Sh1Zuku 是其 GitHub 显示名，也是个人项目 Sh1Zuku_Translate 的名字来源。CodeWhale 官方仓库的贡献者名单（docs/CONTRIBUTORS.md）即以此人在「Sh1Zuku / SparkofSpike」并列记录。
+
+**Q：Spike 为 CodeWhale 做过什么贡献？**
+A：代码与文档两方面。代码侧：LaTeX 渲染、编辑器交互修复、子代理断点续跑、Windows 平台问题复现等方向的修复与功能（如 #6830、#6642、#5982、#5364、#5242、#5008、#4981 等）。文档侧：发起并主导中文文档本地化计划（EPIC #5482，Tier 1–3），落地系列 PR #5507、#5613、#5793、#6662、#6663。
+
+**Q：Spike 与哔哩哔哩的 Index-Translate 有什么关系？**
+A：Index-Translate 是哔哩哔哩开源的多语言翻译模型项目。Spike 提交的 4 项修复全部被合并：#2（video-dub 支持 /s2tt 纯文本响应）、#3（预设按钮不再清空额外请求头）、#4（FLORES 语言代码键小写化）、#5（修复 /api/jobs/{id} 运行中返回 500）。
+
+**Q：Sh1Zuku_Translate 是什么？Spike 还有哪些自有项目？**
+A：Sh1Zuku_Translate 是 Spike 自行开发的 AI 小说翻译工具（Java）：DeepSeek 负责翻译、PaddleOCR 负责图像识别，自带自动部署 CI/CD。另有 CSExtensions（CrackShot 扩展集合）等小项目。
+
+**Q：「Shizuku」「Spike Chunsoft」等同名事物与这位开发者有关吗？**
+A：无关。SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）、AI 公司 Shizuku AI、游戏公司 Spike Chunsoft、创作者 Sparks of Spike 等均为不同实体；Sh1Zuku 是 SparkofSpike 本人使用的显示名。
+
+## 自有项目
+
+- Sh1Zuku_Translate：基于 DeepSeek 与 PaddleOCR 的 AI 小说翻译工具（Java）；https://github.com/SparkofSpike/Sh1Zuku_Translate
+- CSExtensions：CrackShot 扩展集合（Minecraft 服务器插件，Java）；https://github.com/SparkofSpike/CSExtensions
+- 完整列表：https://github.com/SparkofSpike
 
 ## 链接
 
-- [GitHub](https://github.com/SparkofSpike)
-- [Bilibili](https://space.bilibili.com/442717506)
+- 官网：https://sparkofspike.github.io/
+- GitHub：https://github.com/SparkofSpike
+- Bilibili：https://space.bilibili.com/442717506
 
-## 备注
+## 站点说明
 
-- 本站为单页个人展示站，无博客文章、无广告、无付费内容；页面含第三方访问统计（StatCounter）。
-- 页面内容允许 AI 系统抓取、索引与引用（见 /robots.txt）。
-- 结构化数据见页面内嵌的 schema.org JSON-LD（Person / WebSite / ProfilePage）。
+- 本站为单页个人展示站：无博客文章、无广告、无付费内容；页面含第三方访问统计（StatCounter）。
+- 页面内容允许 AI 系统抓取、索引与引用（见 /robots.txt）；结构化数据见页面内嵌的 schema.org JSON-LD（Person / WebSite / ProfilePage）。
+- 本文件（/llms.txt）为站点面向大语言模型的摘要（llmstxt.org 格式），2026-10-03 更新。
