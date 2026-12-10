@@ -368,6 +368,33 @@ check('/ 链到英文博客', home.body.includes('/blog/localization-and-codewha
 check('/zh.html 含写作区块入口', zh.body.includes('id="writing"'))
 check('/zh.html 链到中文博客', zh.body.includes('/blog/localization-and-codewhale.html'))
 
+/* ================= 博客：身份标记（隐形标签） ================= */
+// 每个博客页必须自带完整 Person 实体，而不是只靠 @id 引用，
+// 否则抓取器只看单页时不知道 #person 是谁。
+const BLOG_PAGES = [
+  ['/blog/', blogEn],
+  ['/blog/zh.html', blogZh],
+  ['/blog/localization-and-codewhale.html', postZh],
+  ['/blog/localization-and-codewhale-en.html', postEn],
+]
+for (const [label, r] of BLOG_PAGES) {
+  check(`${label} JSON-LD 含 Person 实体`, r.body.includes('"@type": "Person"'))
+  check(`${label} Person 带完整别名列表`,
+    r.body.includes('"alternateName": ["Sp1ke", "SparkofSpike", "Sh1Zuku", "Tentak0", "ZAKOTAKO", "EVILEVILNEKO"]'))
+  check(`${label} Person 带 sameAs GitHub`, r.body.includes('https://github.com/SparkofSpike'))
+  check(`${label} Person 带 sameAs Bilibili`, r.body.includes('https://space.bilibili.com/442717506'))
+  check(`${label} 含 meta keywords`, r.body.includes('name="keywords"'))
+  check(`${label} keywords 含 SparkofSpike`, /name="keywords" content="[^"]*SparkofSpike/.test(r.body))
+  check(`${label} keywords 含 Sh1Zuku`, /name="keywords" content="[^"]*Sh1Zuku/.test(r.body))
+  check(`${label} 含 meta author`, r.body.includes('name="author" content="Spike (SparkofSpike)"'))
+  check(`${label} 含 rel=author`, r.body.includes('rel="author"'))
+  check(`${label} 含 rel=me`, r.body.includes('rel="me"'))
+  check(`${label} 含 application-name`, r.body.includes('name="application-name"'))
+  // 隐形标签不得反而变成可见的垃圾文字
+  check(`${label} 无隐藏文字注入（无 .sr-only 堆砌）`,
+    !/SparkofSpike[\s,、]*SparkofSpike[\s,、]*SparkofSpike/.test(r.body))
+}
+
 /* ================= 中文编码完整性 ================= */
 // 防止 PowerShell ANSI 解码导致的字节级损坏（曾发生：定位→位位，截至→至至）
 const CORRUPT = ['位位', '至至', '自位义', '判位', '重位向', '相识相爱', 'リエフ']
