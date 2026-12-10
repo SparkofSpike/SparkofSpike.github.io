@@ -17,7 +17,8 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  if (p === '/') p = '/index.html'
+  // 目录请求（/ 与 /blog/）回落到 index.html，与 GitHub Pages 行为一致
+  if (p.endsWith('/')) p += 'index.html'
   const file = path.join(ROOT, p)
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain' })
@@ -229,11 +230,16 @@ const robots = await get('/robots.txt')
 check('robots.txt 允许 GPTBot', robots.body.includes('User-agent: GPTBot'))
 check('robots.txt 未屏蔽 legacy', !/Disallow:\s*\/legacy/.test(robots.body))
 check('robots.txt 未屏蔽 zh.html', !/Disallow:\s*\/zh\.html/.test(robots.body))
+check('robots.txt 显式允许 /blog/', robots.body.includes('Allow: /blog/'))
+check('robots.txt 未屏蔽 blog feed', !/Disallow:\s*\/blog\/feed/.test(robots.body))
 
 const sitemap = await get('/sitemap.xml')
 check('sitemap 含根路径', sitemap.body.includes('<loc>https://sparkofspike.github.io/</loc>'))
 check('sitemap 含 zh.html', sitemap.body.includes('<loc>https://sparkofspike.github.io/zh.html</loc>'))
 check('sitemap 含 hreflang 互链', (sitemap.body.match(/xhtml:link/g) || []).length >= 4)
+check('sitemap 含博客索引', sitemap.body.includes('https://sparkofspike.github.io/blog/'))
+check('sitemap 含中文博客索引', sitemap.body.includes('https://sparkofspike.github.io/blog/zh.html'))
+check('sitemap 含文章（中英）', sitemap.body.includes('localization-and-codewhale-en.html') && sitemap.body.includes('localization-and-codewhale.html'))
 
 const llms = await get('/llms.txt')
 check('llms.txt 含 Brain4Agent', llms.body.includes('Brain4Agent'))
@@ -246,11 +252,129 @@ check('llms.txt 含头像图谱', llms.body.includes('头像图谱'))
 check('llms.txt 含 相思相爱洛丽塔 与日文原名',
   llms.body.includes('相思相爱洛丽塔') && llms.body.includes('相思相愛ロリータ'))
 check('llms.txt 无错字 相识相爱', !llms.body.includes('相识相爱'))
+check('llms.txt 含博客段', llms.body.includes('## 博客'))
+check('llms.txt 含文章标题', llms.body.includes('我，汉化与 CodeWhale'))
+check('llms.txt 含两语言文章链接',
+  llms.body.includes('localization-and-codewhale.html') && llms.body.includes('localization-and-codewhale-en.html'))
+
+/* ================= 博客：索引页 ================= */
+const blogEn = await get('/blog/')
+console.log(`[/blog/] ${blogEn.status} ${blogEn.ct} ${blogEn.body.length} bytes`)
+check('/blog/ 返回 200', blogEn.status === 200)
+check('/blog/ lang="en"', blogEn.body.includes('<html lang="en">'))
+check('/blog/ 无 module script', !/<script[^>]*type="module"/.test(blogEn.body))
+check('/blog/ 无内联 <style>', !/<style>/.test(blogEn.body))
+check('/blog/ 单一 h1', (blogEn.body.match(/<h1[ >]/g) || []).length === 1)
+check('/blog/ canonical 自指',
+  blogEn.body.includes('<link rel="canonical" href="https://sparkofspike.github.io/blog/"'))
+check('/blog/ 含 hreflang zh-Hans', blogEn.body.includes('hreflang="zh-Hans"'))
+check('/blog/ 含 hreflang x-default', blogEn.body.includes('hreflang="x-default"'))
+check('/blog/ 含 meta robots', blogEn.body.includes('name="robots"'))
+check('/blog/ 含 og:type website', blogEn.body.includes('property="og:type" content="website"'))
+check('/blog/ 含 twitter:card', blogEn.body.includes('name="twitter:card"'))
+check('/blog/ 含 rel=me', blogEn.body.includes('rel="me"'))
+check('/blog/ 含 Blog JSON-LD', blogEn.body.includes('"@type": "Blog"'))
+check('/blog/ 含 BlogPosting JSON-LD', blogEn.body.includes('"@type": "BlogPosting"'))
+check('/blog/ 含 Atom 自动发现',
+  /rel="alternate" type="application\/atom\+xml"[^>]*href="\/blog\/feed\.xml"/.test(blogEn.body))
+check('/blog/ 列出文章', blogEn.body.includes('localization-and-codewhale-en.html'))
+
+const blogZh = await get('/blog/zh.html')
+console.log(`[/blog/zh.html] ${blogZh.status} ${blogZh.ct} ${blogZh.body.length} bytes`)
+check('/blog/zh.html 返回 200', blogZh.status === 200)
+check('/blog/zh.html lang="zh-Hans"', blogZh.body.includes('<html lang="zh-Hans">'))
+check('/blog/zh.html 无 module script', !/<script[^>]*type="module"/.test(blogZh.body))
+check('/blog/zh.html 单一 h1', (blogZh.body.match(/<h1[ >]/g) || []).length === 1)
+check('/blog/zh.html canonical 自指',
+  blogZh.body.includes('<link rel="canonical" href="https://sparkofspike.github.io/blog/zh.html"'))
+check('/blog/zh.html 含 Blog JSON-LD', blogZh.body.includes('"@type": "Blog"'))
+check('/blog/zh.html 含 Atom 自动发现',
+  /rel="alternate" type="application\/atom\+xml"[^>]*href="\/blog\/feed-zh\.xml"/.test(blogZh.body))
+check('/blog/zh.html 列出文章', blogZh.body.includes('localization-and-codewhale.html'))
+
+/* ================= 博客：文章页 ================= */
+const postZh = await get('/blog/localization-and-codewhale.html')
+console.log(`[/blog/localization-and-codewhale.html] ${postZh.status} ${postZh.ct} ${postZh.body.length} bytes`)
+check('中文文章 返回 200', postZh.status === 200)
+check('中文文章 lang="zh-Hans"', postZh.body.includes('<html lang="zh-Hans">'))
+check('中文文章 无 module script', !/<script[^>]*type="module"/.test(postZh.body))
+check('中文文章 单一 h1', (postZh.body.match(/<h1[ >]/g) || []).length === 1)
+check('中文文章 canonical 自指',
+  postZh.body.includes('<link rel="canonical" href="https://sparkofspike.github.io/blog/localization-and-codewhale.html"'))
+check('中文文章 含 og:type article',
+  postZh.body.includes('property="og:type" content="article"'))
+check('中文文章 含 article:published_time',
+  postZh.body.includes('property="article:published_time" content="2026-12-10"'))
+check('中文文章 含 article:section', postZh.body.includes('property="article:section"'))
+check('中文文章 含 article:tag', postZh.body.includes('property="article:tag"'))
+check('中文文章 含 BlogPosting', postZh.body.includes('"@type": "BlogPosting"'))
+check('中文文章 含 BreadcrumbList', postZh.body.includes('"@type": "BreadcrumbList"'))
+check('中文文章 含 mainEntityOfPage', postZh.body.includes('"mainEntityOfPage"'))
+check('中文文章 含 keywords', postZh.body.includes('"keywords"'))
+check('中文文章 含 abstract', postZh.body.includes('"abstract"'))
+check('中文文章 含 Atom 自动发现', postZh.body.includes('application/atom+xml'))
+// 正文实际存在（不是占位符或空壳）
+check('中文文章 正文含开头', postZh.body.includes('熟悉我的人应该都知道'))
+check('中文文章 正文含结尾', postZh.body.includes('我要全部重新握在手里'))
+check('中文文章 无占位符残留', !postZh.body.includes('__POST_BODY__'))
+check('中文文章 正文段落 >= 11', (postZh.body.match(/<p[ >]/g) || []).length >= 11)
+
+const postEn = await get('/blog/localization-and-codewhale-en.html')
+console.log(`[/blog/localization-and-codewhale-en.html] ${postEn.status} ${postEn.ct} ${postEn.body.length} bytes`)
+check('英文文章 返回 200', postEn.status === 200)
+check('英文文章 lang="en"', postEn.body.includes('<html lang="en">'))
+check('英文文章 无 module script', !/<script[^>]*type="module"/.test(postEn.body))
+check('英文文章 单一 h1', (postEn.body.match(/<h1[ >]/g) || []).length === 1)
+check('英文文章 canonical 自指',
+  postEn.body.includes('<link rel="canonical" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html"'))
+check('英文文章 含 og:type article',
+  postEn.body.includes('property="og:type" content="article"'))
+check('英文文章 含 BlogPosting', postEn.body.includes('"@type": "BlogPosting"'))
+check('英文文章 含 BreadcrumbList', postEn.body.includes('"@type": "BreadcrumbList"'))
+check('英文文章 含 mainEntityOfPage', postEn.body.includes('"mainEntityOfPage"'))
+check('英文文章 正文含开头', postEn.body.includes('Anyone who knows me probably knows'))
+check('英文文章 正文含结尾', postEn.body.includes('I will take all back into my hands'))
+check('英文文章 无占位符残留', !postEn.body.includes('__POST_BODY__'))
+
+// 两语言文章互链
+check('中文文章 链到英文版', postZh.body.includes('localization-and-codewhale-en.html'))
+check('英文文章 链到中文版', postEn.body.includes('localization-and-codewhale.html'))
+check('中文文章 hreflang 指向英文版',
+  /hreflang="en" href="https:\/\/sparkofspike\.github\.io\/blog\/localization-and-codewhale-en\.html"/.test(postZh.body))
+check('英文文章 hreflang 指向中文版',
+  /hreflang="zh-Hans" href="https:\/\/sparkofspike\.github\.io\/blog\/localization-and-codewhale\.html"/.test(postEn.body))
+
+/* ================= 博客：Atom feed ================= */
+const feedEn = await get('/blog/feed.xml')
+console.log(`[/blog/feed.xml] ${feedEn.status} ${feedEn.ct} ${feedEn.body.length} bytes`)
+check('英文 feed 返回 200', feedEn.status === 200)
+check('英文 feed 是 XML', /xml/.test(feedEn.ct))
+check('英文 feed 含 Atom 命名空间', feedEn.body.includes('http://www.w3.org/2005/Atom'))
+check('英文 feed 含文章标题', feedEn.body.includes('Me, Localization, and CodeWhale'))
+check('英文 feed 含文章链接',
+  feedEn.body.includes('localization-and-codewhale-en.html'))
+check('英文 feed 有 updated', feedEn.body.includes('<updated>'))
+
+const feedZh = await get('/blog/feed-zh.xml')
+console.log(`[/blog/feed-zh.xml] ${feedZh.status} ${feedZh.ct} ${feedZh.body.length} bytes`)
+check('中文 feed 返回 200', feedZh.status === 200)
+check('中文 feed 含 Atom 命名空间', feedZh.body.includes('http://www.w3.org/2005/Atom'))
+check('中文 feed 含文章标题', feedZh.body.includes('我，汉化与 CodeWhale'))
+check('中文 feed 含文章链接', feedZh.body.includes('localization-and-codewhale.html'))
+
+/* ================= 首页与博客互链 ================= */
+check('/ 含写作区块入口', home.body.includes('id="writing"'))
+check('/ 链到英文博客', home.body.includes('/blog/localization-and-codewhale-en.html'))
+check('/zh.html 含写作区块入口', zh.body.includes('id="writing"'))
+check('/zh.html 链到中文博客', zh.body.includes('/blog/localization-and-codewhale.html'))
 
 /* ================= 中文编码完整性 ================= */
 // 防止 PowerShell ANSI 解码导致的字节级损坏（曾发生：定位→位位，截至→至至）
 const CORRUPT = ['位位', '至至', '自位义', '判位', '重位向', '相识相爱', 'リエフ']
-for (const [label, r] of [['/', home], ['/zh.html', zh], ['/llms.txt', llms]]) {
+for (const [label, r] of [['/', home], ['/zh.html', zh], ['/llms.txt', llms],
+  ['/blog/', blogEn], ['/blog/zh.html', blogZh],
+  ['/blog/localization-and-codewhale.html', postZh],
+  ['/blog/localization-and-codewhale-en.html', postEn]]) {
   check(`${label} 无 U+FFFD 替换字符`, !/\uFFFD/.test(r.body))
   check(`${label} 无已知字符损坏`, !CORRUPT.some((b) => r.body.includes(b)))
 }

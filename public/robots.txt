@@ -4,6 +4,11 @@
 User-agent: *
 Allow: /
 
+# 博客：主页、中英索引、文章与 Atom feed 全部可抓取
+Allow: /blog/
+Allow: /blog/feed.xml
+Allow: /blog/feed-zh.xml
+
 # 主流搜索 / 生成式引擎抓取器（显式允许，便于审计）
 User-agent: Googlebot
 Allow: /

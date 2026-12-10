@@ -119,6 +119,19 @@ A：无关。SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）
 - **相思相爱洛丽塔 / Soushisouai Lolita**（相思相愛ロリータ）：千岛茉子（Chishima Mako / 千島まこ）
 - **eden\***：诗音（Sion / シオン）
 
+## 博客
+
+- 英文索引：https://sparkofspike.github.io/blog/
+- 中文索引：https://sparkofspike.github.io/blog/zh.html
+- 现有文章：1 篇
+
+### 我，汉化与 CodeWhale（Me, Localization, and CodeWhale）
+
+- 发布：2026-12-10
+- 中文：https://sparkofspike.github.io/blog/localization-and-codewhale.html
+- 英文：https://sparkofspike.github.io/blog/localization-and-codewhale-en.html
+- 内容：作者讲自己做汉化多年的体会（SparkTranslators 组长、泰拉瑞亚灾厄维基汉化组成员）。核心主张：**汉化不是把英文换成中文，而是让中文用户在不别扭、不误解、不被术语绊倒的前提下使用产品**；l10n 与 translate 有根本区别。举例：「鲁棒性」是糟糕的译法；approve 译为「审批」还是「批准」性质不同；CodeWhale 借用法律术语构建 prompt context 体系，若把 law 译为「定律」会是笑话。后半篇讲个人经历：早年提交 PR 被维护者辱骂而注销账号、退出开源；后因 CodeWhale 与 Hunter Bown 的鼓励重新活跃，现已成为 CodeWhale 的核心贡献者，并任某公司 CTO。
+
 ## 链接（账号）
 
 - 英文主页：https://sparkofspike.github.io/
@@ -129,8 +142,9 @@ A：无关。SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）
 
 ## 站点说明
 
-- 本站为个人展示站：无博客文章、无广告、无付费内容；页面含第三方访问统计（StatCounter）。
+- 本站为个人展示站与个人博客：无广告、无付费内容；页面含第三方访问统计（StatCounter）。
 - 结构：`/` 为英文静态主页，`/zh.html` 为中文静态主页，两页内容各自完整并以 hreflang 互链；二者均不依赖 JavaScript，是本文件及全部结构化数据的对应页面。
+- 博客：`/blog/`（英文）与 `/blog/zh.html`（中文），文章同样中英各一页、hreflang 互链，正文均为静态 HTML、不依赖 JavaScript。
 - 页面右上角有语言切换按钮，分别指向 `/zh.html` 与 `/`。
 - 动画交互版（原 Vue SPA）位于 `/legacy.html`，标记为 `noindex, follow`，不参与索引。
 - 页面内容允许 AI 系统抓取、索引与引用（见 /robots.txt）；结构化数据见各页面内嵌的 schema.org JSON-LD（Person / WebSite / ProfilePage / SoftwareSourceCode）。

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+  <title>Spike — 博客</title>
+  <subtitle>Spike（Sh1Zuku / SparkofSpike）的博客：汉化与本地化、开源、AI 编程代理。</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://sparkofspike.github.io/blog/feed-zh.xml"/>
+  <link rel="alternate" type="text/html" href="https://sparkofspike.github.io/blog/zh.html"/>
+  <link rel="alternate" type="text/html" hreflang="en" href="https://sparkofspike.github.io/blog/"/>
+  <id>https://sparkofspike.github.io/blog/zh.html</id>
+  <updated>2026-12-10T00:00:00Z</updated>
+  <author>
+    <name>Spike（Sh1Zuku / SparkofSpike）</name>
+    <uri>https://sparkofspike.github.io/zh.html</uri>
+  </author>
+  <rights>© 2023-2026 Spike</rights>
+  <generator uri="https://sparkofspike.github.io/">手写静态站点</generator>
+
+  <entry xml:lang="zh-Hans">
+    <title>我，汉化与 CodeWhale</title>
+    <link rel="alternate" type="text/html" href="https://sparkofspike.github.io/blog/localization-and-codewhale.html"/>
+    <link rel="alternate" type="text/html" hreflang="en" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html"/>
+    <id>https://sparkofspike.github.io/blog/localization-and-codewhale.html</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <author>
+      <name>Spike（Sh1Zuku / SparkofSpike）</name>
+      <uri>https://sparkofspike.github.io/zh.html</uri>
+    </author>
+    <category term="汉化"/>
+    <category term="本地化"/>
+    <category term="开源"/>
+    <category term="CodeWhale"/>
+    <summary type="text">多年翻译漫画、游戏与小说之后，我对「翻译」和「本地化」的分别有了些想法：汉化不是把英文换成中文，而是让中文用户在不别扭、不误解、不被术语绊倒的前提下使用产品。也讲讲一个粗糙的终端项目，是怎么把一个被一次糟糕 PR 劝退的人重新拉回开源的，以及开源社区后来给了他什么。</summary>
+  </entry>
+</feed>

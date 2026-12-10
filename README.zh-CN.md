@@ -124,22 +124,49 @@ powershell -File D:\CodeWhaleData\tools\gh-oauth.ps1 search prs \
 
 ## SEO / GEO 检查清单
 
-- **JSON-LD**（内嵌于两个静态页；Person / WebSite / ProfilePage / SoftwareSourceCode / FAQPage）
-  - 两页指向**同一个 Person `@id`**，搜索引擎会合并为同一实体。
-  - 别名列表、`knowsAbout`、`owns`、`sameAs` 变更时在两页同步更新。
-- **`hreflang`** —— 每个静态页三处（`en` / `zh-Hans` / `x-default`）；
-  `sitemap.xml` 中每个 URL 也重复一遍 alternates。
-- **`public/` 下的机器可读入口**
-  - `robots.txt` —— AI 抓取器显式许可 + Sitemap 指向
-  - `sitemap.xml` —— 改内容后更新 `lastmod`，中英两个 URL 都要列
-  - `llms.txt` —— 给 LLM 的站点摘要（llmstxt.org 格式），含全部项目说明
+每个页面都是**手写的静态 HTML、零 JavaScript** —— 主页、博客索引、每一篇文章都是。
+对爬虫有意义的东西全部不靠运行时生成。
 
-自检：`npm run build` 后确认两个静态页**不经 JS 执行**都能读到各自正文，
+- **JSON-LD**，按页面类型分别配置：
+  - 主页：`Person` / `WebSite` / `ProfilePage` / `SoftwareSourceCode` / `FAQPage`
+  - 博客索引：`Blog`，带 `blogPost` 列表
+  - 文章页：`BlogPosting`（`abstract`、`keywords`、`articleSection`、`wordCount`、
+    `mainEntityOfPage`）加 `BreadcrumbList`
+  - 所有页面指向同一个 `#person` `@id`，搜索引擎会合并为同一实体
+- **`hreflang`** —— 每个页面三处（`en` / `zh-Hans` / `x-default`）；
+  `sitemap.xml` 中每个 URL 也重复一遍 alternates
+- **Open Graph / Twitter** —— 主页 `og:type=profile`，文章页 `og:type=article`，
+  并带 `article:published_time`、`article:section`、`article:tag`
+- **Atom feed** —— `/blog/feed.xml`（英文）与 `/blog/feed-zh.xml`（中文），
+  由两个索引页与每篇文章通过 `<link rel="alternate" type="application/atom+xml">` 自动发现，
+  索引页底部也有人类可点的订阅链接
+- **`public/` 下的机器可读入口**
+  - `robots.txt` —— AI 抓取器显式许可、`Allow: /blog/` 显式声明、Sitemap 指向
+  - `sitemap.xml` —— 全部 7 个 URL，每个 URL 带 hreflang alternates；改内容时更新 `lastmod`
+  - `llms.txt` —— 给 LLM 的摘要（llmstxt.org 格式）：全部项目说明、头像图谱，
+    以及每篇博客的摘要与中英两条链接
+
+自检：`npm run build` 后确认每个静态页**不经 JS 执行**都能读到正文，
 且 `dist/legacy.html` 仍能挂载 Vue。
 
 ```bash
-node scripts/verify-dist.mjs   # 起服务断言三个页面（108 项检查）
+node scripts/verify-dist.mjs   # 起服务断言全部（265 项检查）
 ```
+
+## 新增一篇博客
+
+1. 写 `blog/<slug>.html`（中文）与 `blog/<slug>-en.html`（英文）。拿现成文章当模板 ——
+   head、面包屑 JSON-LD、语言按钮这三处要一起改。
+2. 把两篇都加进 `blog/index.html` 与 `blog/zh.html` 的 `post-list`，
+   以及两个索引页 `Blog` JSON-LD 里的 `blogPost` 数组。
+3. 在 `vite.config.ts` 的 `build.rollupOptions.input` 里注册两个入口。
+4. 把两个 URL 及其 hreflang alternates 加进 `public/sitemap.xml`。
+5. 在 `public/blog/feed.xml` 与 `public/blog/feed-zh.xml` 里各追加一个 `<entry>`，
+   并更新 feed 级的 `<updated>`。
+6. 在 `public/llms.txt` 的 `## 博客` 段里补一段描述。
+7. 值得的话，从 `index.html` 与 `zh.html` 的 `#writing` 区块链过去。
+
+然后跑 `npm run build && node scripts/verify-dist.mjs`。
 
 ## 开发
 

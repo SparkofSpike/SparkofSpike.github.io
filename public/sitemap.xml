@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- 主页 -->
   <url>
     <loc>https://sparkofspike.github.io/</loc>
     <lastmod>2026-12-10</lastmod>
@@ -19,6 +20,48 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/zh.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/" />
   </url>
+
+  <!-- 博客索引 -->
+  <url>
+    <loc>https://sparkofspike.github.io/blog/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparkofspike.github.io/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/blog/zh.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/blog/" />
+  </url>
+  <url>
+    <loc>https://sparkofspike.github.io/blog/zh.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparkofspike.github.io/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/blog/zh.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/blog/" />
+  </url>
+
+  <!-- 文章：我，汉化与 CodeWhale -->
+  <url>
+    <loc>https://sparkofspike.github.io/blog/localization-and-codewhale-en.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/blog/localization-and-codewhale.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html" />
+  </url>
+  <url>
+    <loc>https://sparkofspike.github.io/blog/localization-and-codewhale.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/blog/localization-and-codewhale.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html" />
+  </url>
+
+  <!-- 给 LLM 的站点摘要 -->
   <url>
     <loc>https://sparkofspike.github.io/llms.txt</loc>
     <lastmod>2026-12-10</lastmod>

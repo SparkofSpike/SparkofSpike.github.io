@@ -136,22 +136,49 @@ answering "is this account really Spike's?" has the same information.
 
 ## SEO / GEO Checklist
 
-- **JSON-LD** (inline in both static pages; Person / WebSite / ProfilePage / SoftwareSourceCode / FAQPage)
-  - Both pages point at the same Person `@id`, so search engines merge them into one entity.
-  - Keep the alias list, `knowsAbout`, `owns` and `sameAs` in sync between the two pages.
-- **`hreflang`** — three links on every static page (`en`, `zh-Hans`, `x-default`); the same
-  alternates are repeated per URL in `sitemap.xml`.
-- **Machine-readable entries under `public/`**
-  - `robots.txt` — explicit allow for AI crawlers + Sitemap pointer
-  - `sitemap.xml` — bump `lastmod` when content changes; list both language URLs
-  - `llms.txt` — site summary for LLMs (llmstxt.org format); describes every project
+Every page is a **hand-written static HTML file with zero JavaScript** — home, blog index, and each
+post. Nothing that matters to a crawler is produced at runtime.
 
-Self-check: after `npm run build`, confirm both static pages contain their copy **without**
+- **JSON-LD**, tailored per page type:
+  - home: `Person` / `WebSite` / `ProfilePage` / `SoftwareSourceCode` / `FAQPage`
+  - blog index: `Blog` with its `blogPost` list
+  - blog post: `BlogPosting` (`abstract`, `keywords`, `articleSection`, `wordCount`,
+    `mainEntityOfPage`) plus `BreadcrumbList`
+  - every page points at the same `#person` `@id`, so engines merge them into one entity
+- **`hreflang`** — three links on every page (`en`, `zh-Hans`, `x-default`); the same alternates
+  repeat per URL in `sitemap.xml`
+- **Open Graph / Twitter** — `og:type` is `profile` on the homepages and `article` on posts, with
+  `article:published_time`, `article:section` and `article:tag`
+- **Atom feeds** — `/blog/feed.xml` (English) and `/blog/feed-zh.xml` (Chinese), auto-discovered
+  from both blog indexes and every post via `<link rel="alternate" type="application/atom+xml">`,
+  and also linked visibly for humans
+- **Machine-readable entries under `public/`**
+  - `robots.txt` — explicit allow for AI crawlers, explicit `Allow: /blog/`, Sitemap pointer
+  - `sitemap.xml` — all 7 URLs with per-URL hreflang alternates; bump `lastmod` on change
+  - `llms.txt` — LLM-facing summary (llmstxt.org format): every project described, the avatar
+    roster, and every blog post summarised with both language URLs
+
+Self-check: after `npm run build`, confirm every static page contains its copy **without**
 executing JavaScript, and that `dist/legacy.html` still mounts Vue.
 
 ```bash
-node scripts/verify-dist.mjs   # serves dist/ and asserts all three pages (108 checks)
+node scripts/verify-dist.mjs   # serves dist/ and asserts everything (265 checks)
 ```
+
+## Adding a post
+
+1. Write `blog/<slug>.html` (Chinese) and `blog/<slug>-en.html` (English). Copy an existing post as
+   the template — the head, breadcrumb JSON-LD and language button all need to be edited together.
+2. Add both to `blog/index.html` and `blog/zh.html` (the `post-list`), and to the `blogPost` array
+   in each index's `Blog` JSON-LD.
+3. Register both entries in `vite.config.ts` under `build.rollupOptions.input`.
+4. Add both URLs to `public/sitemap.xml` with their hreflang alternates.
+5. Append an `<entry>` to `public/blog/feed.xml` and `public/blog/feed-zh.xml`, and update the
+   feed-level `<updated>`.
+6. Describe it in `public/llms.txt` under `## 博客`.
+7. Link it from the `#writing` section of `index.html` and `zh.html` if it is worth surfacing.
+
+Then `npm run build && node scripts/verify-dist.mjs`.
 
 ## Development
 

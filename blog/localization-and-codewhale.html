@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ===== 基础 SEO / GEO ===== -->
+    <title>我，汉化与 CodeWhale — Spike</title>
+    <meta
+      name="description"
+      content="多年汉化之后，我对「翻译」与「本地化」的区别有了些想法：汉化不是把英文换成中文，而是让中文用户不别扭、不误解、不被术语绊倒地使用产品。也讲讲 CodeWhale 如何把一个被糟糕 PR 劝退的人重新拉回开源。"
+    />
+    <meta name="author" content="Spike (SparkofSpike)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050008" />
+    <link rel="canonical" href="https://sparkofspike.github.io/blog/localization-and-codewhale.html" />
+    <link rel="alternate" hreflang="en" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/blog/localization-and-codewhale.html" />
+    <link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/blog/localization-and-codewhale-en.html" />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="alternate" type="application/atom+xml" title="中文" href="/blog/feed-zh.xml" />
+    <link rel="me" href="https://github.com/SparkofSpike" />
+    <link rel="me" href="https://space.bilibili.com/442717506" />
+
+    <!-- ===== Open Graph ===== -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Spike 个人小站" />
+    <meta property="og:title" content="我，汉化与 CodeWhale" />
+    <meta
+      property="og:description"
+      content="汉化不是把英文换成中文，而是让中文用户不别扭、不误解、不被术语绊倒地使用产品。"
+    />
+    <meta property="og:url" content="https://sparkofspike.github.io/blog/localization-and-codewhale.html" />
+    <meta property="og:image" content="https://sparkofspike.github.io/avata.png" />
+    <meta property="og:image:alt" content="Spike 的头像" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="article:published_time" content="2026-12-10" />
+    <meta property="article:author" content="Spike" />
+    <meta property="article:section" content="汉化与本地化" />
+    <meta property="article:tag" content="汉化" />
+    <meta property="article:tag" content="本地化" />
+    <meta property="article:tag" content="开源" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="我，汉化与 CodeWhale" />
+    <meta
+      name="twitter:description"
+      content="汉化不是把英文换成中文，而是让中文用户不别扭、不误解、不被术语绊倒地使用产品。"
+    />
+    <meta name="twitter:image" content="https://sparkofspike.github.io/avata.png" />
+
+    <!-- ===== 结构化数据 ===== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://sparkofspike.github.io/blog/localization-and-codewhale.html#post",
+            "headline": "我，汉化与 CodeWhale",
+            "alternativeHeadline": "Me, Localization, and CodeWhale",
+            "url": "https://sparkofspike.github.io/blog/localization-and-codewhale.html",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://sparkofspike.github.io/blog/localization-and-codewhale.html"
+            },
+            "datePublished": "2026-12-10",
+            "dateModified": "2026-12-10",
+            "inLanguage": "zh-Hans",
+            "wordCount": 2404,
+            "articleSection": "汉化与本地化",
+            "keywords": ["汉化", "本地化", "l10n", "开源", "CodeWhale", "泰拉瑞亚灾厄", "翻译"],
+            "author": { "@id": "https://sparkofspike.github.io/#person" },
+            "publisher": { "@id": "https://sparkofspike.github.io/#person" },
+            "isPartOf": { "@id": "https://sparkofspike.github.io/blog/zh.html#blog" },
+            "about": ["本地化", "汉化", "开源", "CodeWhale", "泰拉瑞亚灾厄"],
+            "abstract": "汉化不是把英文换成中文，而是让中文用户在不别扭、不误解、不被术语绊倒的前提下使用产品；l10n 与 translate 有根本区别。作者以多年汉化经验（SparkTranslators 组长、泰拉瑞亚灾厄维基汉化组）举例说明，并讲述自己因一次糟糕 PR 退出开源、又被 CodeWhale 与 Hunter Bown 重新拉回的经历。",
+            "description": "多年汉化之后，我对「翻译」与「本地化」的区别有了些想法，也讲讲 CodeWhale 如何把我重新拉回开源。",
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://sparkofspike.github.io/zh.html" },
+              { "@type": "ListItem", "position": 2, "name": "博客", "item": "https://sparkofspike.github.io/blog/zh.html" },
+              { "@type": "ListItem", "position": 3, "name": "我，汉化与 CodeWhale" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="lang" href="/blog/localization-and-codewhale-en.html" hreflang="en" lang="en" title="Read in English">
+      EN<span class="sr">（Read this post in English）</span>
+    </a>
+
+    <div class="ss-shell">
+      <main>
+        <article id="post">
+          <p class="label" style="margin-bottom: 14px;">/ 博客</p>
+          <h1 style="font-size: clamp(30px, 5.5vw, 42px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -0.8px; color: var(--t1);">
+            我，汉化与 CodeWhale
+          </h1>
+
+          <div class="post-meta">
+            <span>2026-12-10</span>
+            <span class="sep">·</span>
+            <span>约 2,400 字</span>
+            <span class="sep">·</span>
+            <span>约 5 分钟</span>
+          </div>
+
+          <div class="card post-body">
+            <p class="lede">熟悉我的人应该都知道，我是SparkTranslators的组长，同时也是一代灾厄维基汉化组的成员之一（虽然没帮上什么大忙）。我汉化过许多英文的漫画、游戏和小说，甚至因此去硬啃中国语言学与拉丁语系语言学，基于此又演化到神学与文化学。时至今日，我做汉化已经有许多年了，已有了不少的感想，就在这个没什么人看的地方稍作分享一下吧。</p>
+              <p>曾经一开始做汉化的时候，LLM还没有进入大众的视野。机器翻译的产物简直荒唐可笑，而我做的也只是靠着自己的词汇量与词典把原著翻译成中文。然而，愈干愈是觉得，汉化不是把英文换成中文，而是让中文用户在不别扭、不误解、不被术语绊倒的前提下使用产品。换而言之，l10n和translate是有根本区别的。汉化的最高境界不仅仅止步于让用户能看懂界面上的文字，更是要尽力去做到让他们甚至感觉不出这是个外国的产品。这是个理想的目标，但目标就要远大些才对。</p>
+              <p>这很难，真的。因为在中文这种高语境语言中，很多机械搬来的译法根本词不达意。汉化是一种细节工程。比如我们之前业内曾把健壮性译为鲁棒性，糟透了。在汉化组的时候，很多时候我审阅汉化文本的更改PR，它们的改动常常只有几个字，但对整体质量是巨大的提升，譬如“审批”和“批准”，词典将他们都作为approve的翻译，但一个明显带有名词性的趋向，一个明显带有动词性甚至已完成式的隐喻。</p>
+              <p>在灾基汉化组的经历让我学到了很多。虽然那段时间我出了车祸，未能对灾厄维基以及灾厄mod的汉化作出杰出的贡献，但汉化组里的各位同僚的讨论与工作流程成为了我今日做法的重要参考。给不懂的人介绍一下：我们是做泰拉瑞亚的灾厄mod的汉化的。这个mod的作者很喜欢在武器名中塞双关和典故，譬如The Last Mourning。这意味着我们不能强行地去照搬名词。正如CodeWhale借用了法律术语来打造了自己的prompt context体系，如果将law翻译作“定律”，那绝对是一场笑话。</p>
+              <p>关于我和CodeWhale的联系，那就是说来话长了。如果把使用coding agent比作恋爱，那CodeWhale就是我的初恋。在接触CodeWhale之前，我对AI的使用仅限于DeepSeek网页版或ChatGPT网页版来帮助我设计文档，要么就是代码报错了，把整个文件都发给AI，让它帮我改。</p>
+              <p>一次机缘巧合，我在Github上搜索DeepSeek的时候，意外发现了DeepSeek-TUI，并且用上了手——那时候这个项目还没火，而且说实话也很粗糙，然后又用了ClaudeCode、Codex，顺利找到了高薪的工作……可以说，没有CodeWhale就没有现在的我。而CodeWhale也在千千万万个我的帮助下，变得越来越好。</p>
+              <p>说实话，我曾一开始不敢在开源社区活动的。这和我曾经的经历有关。我几年前曾经给一个开源项目交过PR，结果遭到了维护者的辱骂。他说我写的完全是一坨屎，怎么敢交上来污染仓库？从那以后，我注销了那个账号，一直害怕在GitHub上分享我的作品，也不敢提交PR。在使用CodeWhale的过程中，我发现了一些BUG，紧张地提交了含有修复方案的issue，受到了来自Hunter Bown的感谢与鼓励。在此之后，才开始在github上活跃起来。所以，Hunter和CodeWhale对我有相当非凡的意义。</p>
+              <p>我想，我是被开源精神所拯救的、被CodeWhale所重塑的人。我原先只是高中时在厕所抽烟、到处认小弟和大哥的混混，毕业之后给人写脚本、干一些无人在意的劳动服务、连打游戏都感到焦虑的人。我觉得我虽然有代码能力，但是都如那个批评者说的一样写出来的都是“complete shit”，也不敢继续学下去了。我的学历很差，看程序员都是985、211名校出来的，自己也从来都没有入行的计划。但鼓起勇气之后进入了一家公司，一路可以算是力挽狂澜，推动公司转型，现在已经坐到了CTO的位置。我发现这恰恰应了“世界就是草台班子”的那句话。没什么好怕的，真的。</p>
+              <p>写到这里，已经再无话说。我在github这个无国界、无歧视、无职级的社区里得到了救赎，淋过雨，自然想着撑伞。我带过几个焦虑的学生，手把手教他们克服心理障碍，去踊跃参加黑客松、github开源活动和企业项目。他们最近经常面带喜色地找到我，说自己积累了经验、得到了背书，最终找到了不错的工作，说要好好感谢我。我跟他们说：谢你自己，不要谢我。我只是为你指出了一个方向，是你自己一步步走下去的。如果真要感谢我，就把我放在最后。有很多你值得感谢的人：那些在你交了PR之后对你说THANKS的人，那些review了你的改动给出指导意见的人，那些和你聚在一起、互相鼓励的朋友们……他们值得你的感谢。更重要的，是感谢你自己。给你自己买一壶好酒，或者吃顿烧烤火锅，或者提着礼物去老家看看你的父母，去和你的高中教师分享你的喜悦。然后，更重要的，去帮助那些仍在迷茫中的人。</p>
+              <p>有学生好奇，问我现在坐到这个位置，已经算是人中龙凤了，我肯定是科班出身吧？恰恰相反。回首看去，眼前浮现的那个身影正蹲在路边的砖石上，嘴里叼着烟，身边几个剃着寸头、奇装异服的混混，几个人正商讨着要不要去买点廉价的白酒买醉。有时，我觉得像那样的我是相当可怜的。没错，混混们不可怕，他们可怜。他们展示出相当的攻击性，是因为他们不攻击就无法防御。一旦他们卸下那副凶恶的模样，内心的脆弱便会一览无余：成绩不好，家庭的破碎，外界的压力，所爱之人的背弃……这些痛苦共同塑造了他们，而他们也必将用自己的拳头，以自毁式的方式给世界带来更多痛苦。只有爱，才能带来更多的爱。</p>
+              <p>道阻且艰，行则将至。最近我在创业，写下这篇文章，不只是记录自己的过去，更是为了自己的未来打气。我除了创业，我还有许多想学的东西。我想学画画。我想学编曲。我想学日语。我的小说还要更新下去。这些我曾以“算了，我不行”的理由搪塞了的可能，我要全部重新握在手里。</p>
+          </div>
+
+          <div class="post-foot">
+            <a href="/blog/zh.html">&larr; 全部文章</a>
+            <a href="./localization-and-codewhale-en.html" hreflang="en" lang="en">Read in English &rarr;</a>
+          </div>
+        </article>
+      </main>
+
+      <footer class="ss-footer">
+        <p>2023 - 2026 Spike / built in the void / no more</p>
+      </footer>
+    </div>
+
+    <!-- Default Statcounter code for Spike web http://sparkofspike.github.io -->
+    <script type="text/javascript">
+      var sc_project = 13337945;
+      var sc_invisible = 0;
+      var sc_security = "c0ca12d2";
+      var scJsHost = "https://";
+      document.write(
+        "<sc" + "ript type='text/javascript' src='" + scJsHost +
+        "statcounter.com/counter/counter.js'></" + "script>"
+      );
+    </script>
+    <noscript>
+      <div class="statcounter">
+        <a title="Web Analytics" href="https://statcounter.com/" target="_blank">
+          <img class="statcounter"
+            src="https://c.statcounter.com/13337945/0/c0ca12d2/0/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade">
+        </a>
+      </div>
+    </noscript>
+    <!-- End of Statcounter Code -->
+  </body>
+</html>
