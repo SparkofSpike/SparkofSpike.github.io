@@ -1,45 +1,49 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- ===== 基础 SEO / GEO ===== -->
-    <title>Spike 个人小站 — Sh1Zuku / SparkofSpike</title>
+    <title>Spike — Sh1Zuku / SparkofSpike | Developer &amp; AIGC Practitioner</title>
     <meta
       name="description"
-      content="Spike（Sh1Zuku / SparkofSpike）的个人小站：自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；洛氏恐怖与神秘学爱好者，与友人薄暮共创「起源」世界观。"
+      content="Spike (Sh1Zuku / SparkofSpike) — self-taught developer and AIGC practitioner. Author of Brain4Agent (B4A), a CJK-first long-term memory module for AI agents; RuStory, a Rust-native visual novel engine; and Sh1Zuku_Translate. Contributor to CodeWhale and bilibili's Index-Translate."
     />
     <meta name="author" content="Spike (SparkofSpike)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#050008" />
     <link rel="canonical" href="https://sparkofspike.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://sparkofspike.github.io/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://sparkofspike.github.io/zh.html" />
+    <link rel="alternate" hreflang="x-default" href="https://sparkofspike.github.io/" />
+    <link rel="stylesheet" href="/site.css" />
     <!-- IndieWeb 身份声明：帮助搜索引擎与 AI 将本站与同一实体的其他账号合并 -->
     <link rel="me" href="https://github.com/SparkofSpike" />
     <link rel="me" href="https://space.bilibili.com/442717506" />
 
     <!-- ===== Open Graph（社交分享卡片） ===== -->
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Spike 个人小站" />
-    <meta property="og:title" content="Spike 个人小站 — Sh1Zuku / SparkofSpike" />
+    <meta property="og:site_name" content="Spike's Personal Site" />
+    <meta property="og:title" content="Spike — Sh1Zuku / SparkofSpike" />
     <meta
       property="og:description"
-      content="自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；洛氏恐怖与神秘学爱好者。"
+      content="Self-taught developer and AIGC practitioner. Author of Brain4Agent (CJK-first agent memory) and RuStory (Rust visual novel engine). VALORANT Immortal, CS S+, Overwatch solo-queue Grandmaster."
     />
     <meta property="og:url" content="https://sparkofspike.github.io/" />
     <meta property="og:image" content="https://sparkofspike.github.io/avata.png" />
-    <meta property="og:image:alt" content="Spike 的头像" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image:alt" content="Spike's avatar" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Spike 个人小站 — Sh1Zuku / SparkofSpike" />
+    <meta name="twitter:title" content="Spike — Sh1Zuku / SparkofSpike" />
     <meta
       name="twitter:description"
-      content="自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；洛氏恐怖与神秘学爱好者。"
+      content="Self-taught developer and AIGC practitioner. Author of Brain4Agent (CJK-first agent memory) and RuStory (Rust visual novel engine)."
     />
     <meta name="twitter:image" content="https://sparkofspike.github.io/avata.png" />
-    <meta name="twitter:image:alt" content="Spike 的头像" />
+    <meta name="twitter:image:alt" content="Spike's avatar" />
 
     <!-- ===== 结构化数据：给生成式引擎/搜索引擎的实体标注 ===== -->
     <script type="application/ld+json">
@@ -50,20 +54,20 @@
             "@type": "WebSite",
             "@id": "https://sparkofspike.github.io/#website",
             "url": "https://sparkofspike.github.io/",
-            "name": "Spike 个人小站",
-            "alternateName": "Spike's Personal Site",
-            "description": "Spike（Sh1Zuku / SparkofSpike）的个人主页。",
-            "inLanguage": "zh-CN",
+            "name": "Spike's Personal Site",
+            "alternateName": "Spike 个人小站",
+            "description": "Personal homepage of Spike (Sh1Zuku / SparkofSpike).",
+            "inLanguage": ["en", "zh-Hans"],
             "author": { "@id": "https://sparkofspike.github.io/#person" }
           },
           {
             "@type": "ProfilePage",
             "@id": "https://sparkofspike.github.io/#profilepage",
             "url": "https://sparkofspike.github.io/",
-            "name": "Spike 个人小站 — Sh1Zuku / SparkofSpike",
+            "name": "Spike — Sh1Zuku / SparkofSpike",
             "isPartOf": { "@id": "https://sparkofspike.github.io/#website" },
             "mainEntity": { "@id": "https://sparkofspike.github.io/#person" },
-            "inLanguage": ["zh-CN", "en"]
+            "inLanguage": ["en", "zh-Hans"]
           },
           {
             "@type": "Person",
@@ -72,33 +76,160 @@
             "alternateName": ["Sp1ke", "SparkofSpike", "Sh1Zuku", "Tentak0", "ZAKOTAKO", "EVILEVILNEKO"],
             "url": "https://sparkofspike.github.io/",
             "image": "https://sparkofspike.github.io/avata.png",
-            "jobTitle": "技术总监",
-            "description": "自称野班子的程序员与 AIGC 实践者，曾任项目经理、现任技术总监；无畏契约神话、CS S+、守望先锋单排宗师；Galgame、洛氏恐怖、神秘学、神学与宗教学的长期爱好者，与友人薄暮共同构筑「起源」世界观。同时是开源项目 CodeWhale 的活跃贡献者（代码与中文文档本地化）及哔哩哔哩 Index-Translate 的贡献者。",
+            "jobTitle": "Technical Director",
+            "description": "Self-taught developer and AIGC practitioner; former project manager, current technical director. Author of Brain4Agent (a CJK-first long-term memory module for AI agents), RuStory (a Rust-native visual novel engine) and Sh1Zuku_Translate (an AI novel translation tool). Competitive FPS player (VALORANT Immortal, CS S+, Overwatch solo-queue Grandmaster). Long-time enthusiast of Galgame, Lovecraftian horror, occultism, theology and religious studies. Active contributor to CodeWhale and to bilibili's Index-Translate.",
             "knowsAbout": [
-              "FPS 游戏",
-              "Galgame",
-              "洛氏恐怖",
-              "克苏鲁神话",
-              "神秘学",
-              "神学",
-              "宗教学",
+              "AI agent memory",
+              "Retrieval systems",
+              "CJK text processing",
               "AIGC",
               "Vibe Coding",
-              "开源贡献",
-              "翻译与文档本地化",
-              "Web 开发",
-              "TypeScript",
-              "Python",
               "Rust",
-              "世界观构筑",
-              "东方Project",
-              "网文",
-              "魂系游戏",
-              "项目管理"
+              "Python",
+              "TypeScript",
+              "Java",
+              "Visual novel engines",
+              "Worldbuilding",
+              "FPS games",
+              "Galgame",
+              "Lovecraftian horror",
+              "Occultism",
+              "Theology",
+              "Religious Studies",
+              "Open source contributions",
+              "Translation and documentation localization",
+              "BLACKSOULS",
+              "Blue Archive",
+              "Touhou Project"
+            ],
+            "owns": [
+              { "@id": "https://sparkofspike.github.io/#brain4agent" },
+              { "@id": "https://sparkofspike.github.io/#rustory" },
+              { "@id": "https://sparkofspike.github.io/#sh1zuku-translate" },
+              { "@id": "https://sparkofspike.github.io/#csextensions" }
             ],
             "sameAs": [
               "https://github.com/SparkofSpike",
               "https://space.bilibili.com/442717506"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sparkofspike.github.io/#brain4agent",
+            "name": "Brain4Agent",
+            "alternateName": "B4A",
+            "description": "Long-term memory for AI agents. CJK-first retrieval, no model calls in the core retrieval path, and evidence (corpus_missing / missing_terms) instead of confidence scores. Stores memories in a single SQLite file; BM25 retrieval with no API key and single-digit-millisecond queries.",
+            "codeRepository": "https://github.com/SparkofSpike/Brain4Agent",
+            "programmingLanguage": "Python",
+            "author": { "@id": "https://sparkofspike.github.io/#person" },
+            "applicationCategory": "DeveloperApplication"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sparkofspike.github.io/#rustory",
+            "name": "RuStory",
+            "description": "A Rust-native visual novel engine with composable gameplay. Adding a gameplay system does not change the narrative core; ships with a timed-choice system and a multi-round quiz as evidence.",
+            "codeRepository": "https://github.com/SparkofSpike/RuStory",
+            "programmingLanguage": "Rust",
+            "author": { "@id": "https://sparkofspike.github.io/#person" },
+            "applicationCategory": "GameEngine"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sparkofspike.github.io/#sh1zuku-translate",
+            "name": "Sh1Zuku_Translate",
+            "description": "AI novel translation tool: DeepSeek for translation, PaddleOCR for image recognition, with automated CI/CD deployment.",
+            "codeRepository": "https://github.com/SparkofSpike/Sh1Zuku_Translate",
+            "programmingLanguage": "Java",
+            "author": { "@id": "https://sparkofspike.github.io/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sparkofspike.github.io/#csextensions",
+            "name": "CSExtensions",
+            "description": "A CrackShot expansion for Minecraft servers: accessories, trails, projectile behaviour overrides and MythicMobs triggers.",
+            "codeRepository": "https://github.com/SparkofSpike/CSExtensions",
+            "programmingLanguage": "Java",
+            "author": { "@id": "https://sparkofspike.github.io/#person" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://sparkofspike.github.io/#faq",
+            "isPartOf": { "@id": "https://sparkofspike.github.io/#website" },
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Spike?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Spike (SparkofSpike / Sh1Zuku) is a self-taught developer and open-source contributor. He is the author of Brain4Agent, a CJK-first long-term memory module for AI agents; RuStory, a Rust-native visual novel engine; and Sh1Zuku_Translate, an AI novel translation tool. In CodeWhale he is a core contributor; in bilibili's Index-Translate he has landed a series of fixes across several modules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are Sh1Zuku and SparkofSpike the same person?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Sh1Zuku and SparkofSpike are two names for the same person (Spike): SparkofSpike is the GitHub account, Sh1Zuku is the GitHub display name and also the source of the name for the personal project Sh1Zuku_Translate. The CodeWhale contributor list records this person as Sh1Zuku / SparkofSpike."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Brain4Agent (B4A)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Brain4Agent is a long-term memory module for AI agents, written in Python and published on PyPI. It stores agent turns in a single SQLite file and retrieves them by session. Retrieval is BM25 with no model calls in the core path, so it needs no API key and answers in single-digit milliseconds. It is built CJK-first: Chinese retrieval works through character bigrams without a segmentation model, and Japanese, Korean and Vietnamese are supported and tested. Rather than emitting a confidence score, it reports which query terms the corpus never contained (corpus_missing) and which ones a given session lacked."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is RuStory?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "RuStory is a Rust-native visual novel engine built around composable gameplay. Its design rests on one testable claim: adding a gameplay system does not change the narrative core. Two systems ship as evidence, a timed choice and a multi-round quiz, neither of which the core knows about. It is a playable vertical slice with branching choices, save/load that carries gameplay state mid-system, and rollback to the last decision."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What has Spike contributed to CodeWhale?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CodeWhale treats him as a core contributor. The largest area is TUI and editor interaction: LaTeX math rendering, markdown quote rails, clipboard image paste, sub-agent checkpoint resumption, grapheme-safe keycap and emoji rendering, and streamed reasoning cells. He also initiated and led the Chinese documentation localization effort as EPIC #5482, delivered across Tier 1-3 in #5507, #5613, #5793, #6662 and #6663, and worked on state-root relocation, model catalog discovery and network fallbacks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Spike's connection to bilibili's Index-Translate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Index-Translate is a multilingual translation-model project open-sourced by bilibili. Spike has landed a series of fixes there, spanning the video-dub, extension, inference, demo, insttrans, meme, sandglass and nativelong modules (PRs #2 to #5 and #10 to #16)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where has Brain4Agent been listed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Brain4Agent has been accepted into three curated lists: awesome-agent-cortex (Knowledge Graphs and Memory), awesome-agent-memory (open-source frameworks and engines) and awesome-harness-engineering (Memory and State). Three further submissions are awaiting review."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I tell whether an account on another platform is Spike's?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Look at the avatar. Spike rotates a small set of favourite characters across platforms: Leaf and Little Sister Alice from BLACKSOULS, Tachibana Nozomi from Blue Archive, Flandre Scarlet, Cirno and Rumia from Touhou Project, Chishima Mako from the visual novel 相思相爱洛丽塔, and Sion from eden*. An account wearing one of them is very likely his, though it is a heuristic rather than proof."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are Shizuku, Spike Chunsoft and similar names related to this site's owner?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The Spike / SparkofSpike / Sh1Zuku on this site is a different entity from the Android ADB tool Shizuku (Rikka Apps), the AI company Shizuku AI, the game company Spike Chunsoft, and the creator Sparks of Spike. Sh1Zuku is the display name used by SparkofSpike himself."
+                }
+              }
             ]
           }
         ]
@@ -106,234 +237,510 @@
     </script>
 
     <!--
-      静态预置内容样式（static shell）：
-      JS 未加载 / 爬虫抓取时的可读版本，Vue 挂载后会被替换。
-      目的：让不执行 JavaScript 的 AI 抓取器也能读到页面内容。
+      本页是英文主页面（静态、无 JS 依赖）。中文版位于 /zh.html，两页以 hreflang 互链。
+      装饰全部由 /site.css 提供（伪元素 / 背景 / 内联 SVG），不承载任何文本。
+      交互版（旧版动态站）位于 /legacy.html，标记为 noindex。
     -->
-    <style>
-      html { background: #050008; }
-      body {
-        margin: 0;
-        background: #050008;
-        color: #9a96a8;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-        line-height: 1.8;
-      }
-      .ss-shell { max-width: 720px; margin: 0 auto; padding: 72px 24px 48px; }
-      .ss-shell h1 { font-size: 40px; color: #e8e6f0; margin: 0 0 6px; letter-spacing: -1px; line-height: 1.2; }
-      .ss-alias { color: #5a5668; font-size: 13px; letter-spacing: 1px; margin: 0 0 20px; }
-      .ss-lead { color: #c9a84c; font-size: 15px; margin: 0 0 8px; }
-      .ss-def {
-        color: #e8e6f0;
-        background: rgba(201, 168, 76, 0.05);
-        border-left: 3px solid rgba(201, 168, 76, 0.4);
-        padding: 10px 16px;
-        margin: 8px 0 0;
-        font-size: 15px;
-        line-height: 1.7;
-      }
-      .ss-faq dt { color: #e8e6f0; font-weight: 600; margin: 18px 0 4px; }
-      .ss-faq dd { margin: 0 0 10px; color: #9a96a8; font-size: 15px; }
-      .ss-faq dd a { color: #c9a84c; text-decoration: none; }
-      .ss-faq dd a:hover { text-decoration: underline; }
-      .ss-shell h2 { font-size: 17px; color: #c9a84c; margin: 40px 0 12px; font-weight: 600; }
-      .ss-shell p { color: #9a96a8; font-size: 15px; margin: 0 0 12px; }
-      .ss-shell ul { padding: 0; margin: 0; }
-      .ss-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-      .ss-tags li {
-        border: 1px solid rgba(201, 168, 76, 0.15);
-        border-radius: 999px;
-        padding: 3px 12px;
-        font-size: 13px;
-        color: #9a96a8;
-      }
-      .ss-links { list-style: none; }
-      .ss-links li { margin-bottom: 6px; }
-      .ss-links a { color: #c9a84c; text-decoration: none; }
-      .ss-links a:hover { text-decoration: underline; }
-      .ss-footer {
-        color: #5a5668;
-        font-size: 12px;
-        border-top: 1px solid rgba(201, 168, 76, 0.08);
-        margin-top: 48px;
-        padding-top: 16px;
-      }
-    </style>
   </head>
   <body>
-    <div id="app">
-      <div class="ss-shell">
-        <header>
-          <h1>Spike</h1>
-          <p class="ss-alias">Sp1ke / SparkofSpike / Sh1Zuku / Tentak0 / ZAKOTAKO / EVILEVILNEKO</p>
-          <p class="ss-lead">A truly unruly freewheeling creature — 一个真正不守规矩、自由散漫的生物。</p>
-          <p class="ss-def">
-            Spike（Sh1Zuku / SparkofSpike）是一名自学出身的开发者与开源贡献者——CodeWhale 的代码与中文文档贡献者、
-            哔哩哔哩开源翻译模型项目 Index-Translate 的贡献者，也是 AI 小说翻译工具 Sh1Zuku_Translate 的作者。
-          </p>
-        </header>
+    <a class="lang" href="/zh.html" hreflang="zh-Hans" lang="zh-Hans" title="切换到中文">
+      中<span class="sr">（切换到中文版）</span>
+    </a>
 
-        <main>
-          <section>
-            <h2>关于我 / About</h2>
+    <div class="ss-shell">
+      <header class="hero">
+        <div class="ring">
+          <img
+            src="/avata.png"
+            alt="Spike's avatar"
+            width="132"
+            height="132"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <h1>Spike</h1>
+        <p class="alias">Sp1ke / SparkofSpike / Sh1Zuku / Tentak0 / ZAKOTAKO / EVILEVILNEKO</p>
+        <p class="lead">A truly unruly freewheeling creature.</p>
+        <p class="def">
+          Spike (Sh1Zuku / SparkofSpike) is a self-taught developer and open-source contributor —
+          author of <strong>Brain4Agent</strong>, a CJK-first long-term memory module for AI agents,
+          and <strong>RuStory</strong>, a Rust-native visual novel engine. Also a code and
+          Chinese-documentation contributor to CodeWhale, a contributor to bilibili's open
+          translation-model project Index-Translate, and the author of the AI novel translation
+          tool Sh1Zuku_Translate.
+        </p>
+      </header>
+
+      <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <main>
+        <section id="about">
+          <p class="label">/ about</p>
+          <h2>About</h2>
+          <div class="card">
             <p>
-              Spike（别名 Sp1ke、SparkofSpike、Sh1Zuku、Tentak0、ZAKOTAKO、EVILEVILNEKO）的个人主页。
-              自称「野班子程序员兼大炼金术师」：没有系统学过计算机科学，全靠实战与搜索引擎活着；
-              职业履历上，曾在上一家公司任项目经理，现任技术总监。
-              AI 时代之后成了一体机式开发者，主要方向是 AIGC 与 Vibe Coding。
+              Personal homepage of Spike (aliases: Sp1ke, SparkofSpike, Sh1Zuku, Tentak0, ZAKOTAKO,
+              EVILEVILNEKO) — self-described &ldquo;unruly coder and grand alchemist&rdquo;. No formal
+              computer-science education; entirely self-taught through practice and search engines.
+              Formerly a project manager, currently a technical director. Since the AI era began,
+              has become a one-person full-stack operation, focused on AIGC and Vibe Coding.
             </p>
             <p>
-              FPS 竞技玩家：无畏契约神话段位、CS S+、守望先锋单排宗师。
-              同时也是 Galgame 绝症级玩家、洛氏恐怖与克苏鲁神话的长期爱好者，
-              也读神秘学、神学与宗教学。在文字里来者不拒：轻小说、网文、经典文学、哲学、宗教典籍都会读，
-              偶尔写作，目前正与友人薄暮共同构筑「起源」世界观。
+              A competitive FPS player: VALORANT Immortal, CS S+, Overwatch solo-queue Grandmaster.
+              Also a terminal-stage Galgame patient and a long-time devotee of Lovecraftian horror and
+              the Cthulhu Mythos, reading occultism, theology and religious studies. Omnivorous across
+              all text — light novels, web novels, literary classics, philosophy and religious
+              scriptures. Writes occasionally, and is currently co-creating the
+              &ldquo;Origin&rdquo; worldbuilding project with his friend Twilight.
             </p>
-            <p>
-              I am Spike — a self-taught developer and AIGC practitioner, a former project manager and
-              current technical director, a competitive FPS player (VALORANT Immortal, CS S+, Overwatch
-              solo-queue Grandmaster), a terminal Galgame patient, and a devotee of Lovecraftian horror,
-              occultism, theology and religious studies. Currently co-creating the &ldquo;Origin&rdquo;
-              worldbuilding project.
+          </div>
+        </section>
+
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <section id="projects">
+          <p class="label">/ projects</p>
+          <h2>Projects</h2>
+          <div class="card">
+            <a class="proj" href="https://github.com/SparkofSpike/Brain4Agent" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">Brain4Agent</span>
+                <span class="proj-badge">Featured</span>
+                <span class="proj-meta">Python · PyPI</span>
+              </div>
+              <p class="proj-desc">
+                Long-term memory for AI agents, built CJK-first. Every memory lives in a single
+                SQLite file and is retrieved by session. The core makes no model calls — retrieval
+                is BM25, so there is no API key, no accelerator, no cold start, and queries run in
+                single-digit milliseconds. Instead of a confidence score it reports
+                <em>evidence</em>: which question words the corpus never contained, and which ones a
+                given session lacked, leaving the judgement to the caller. Chinese works out of the
+                box via character bigrams, with Japanese, Korean and Vietnamese supported and tested.
+              </p>
+              <p class="proj-stack">SQLite · BM25 · MCP server · CJK bigrams</p>
+            </a>
+
+            <a class="proj" href="https://github.com/SparkofSpike/RuStory" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">RuStory</span>
+                <span class="proj-meta">Rust</span>
+              </div>
+              <p class="proj-desc">
+                A Rust-native visual novel engine with composable gameplay. The narrative is the
+                warp and gameplay is the weft: adding a new gameplay system should mean weaving in
+                another thread, never tearing the cloth open. The whole design rests on one
+                falsifiable claim — adding a gameplay system does not change the narrative core —
+                and ships two systems as evidence, a timed choice and a multi-round quiz. Playable
+                today: branching choices, save/load including mid-system gameplay state, rollback to
+                the last decision, and music with fades.
+              </p>
+              <p class="proj-stack">Rust · crate workspace · visual novel engine</p>
+            </a>
+
+            <a class="proj" href="https://github.com/SparkofSpike/Sh1Zuku_Translate" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">Sh1Zuku_Translate</span>
+                <span class="proj-meta">Java</span>
+              </div>
+              <p class="proj-desc">
+                An AI novel translation tool: DeepSeek handles the translation, PaddleOCR reads text
+                out of images, and deployment is automated end to end with a built-in CI/CD pipeline.
+                Built for the long Japanese and Chinese web-novel volumes that no one wants to
+                retype by hand.
+              </p>
+              <p class="proj-stack">Java · DeepSeek · PaddleOCR · CI/CD</p>
+            </a>
+
+            <a class="proj" href="https://github.com/SparkofSpike/CSExtensions" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">CSExtensions</span>
+                <span class="proj-meta">Java</span>
+              </div>
+              <p class="proj-desc">
+                A CrackShot expansion for Minecraft servers: weapon accessories, projectile trails,
+                projectile behaviour overrides, and MythicMobs triggers. Written in one long sitting
+                and left in the state it deserved — it works, and the documentation lost the fight.
+              </p>
+              <p class="proj-stack">Java · CrackShot · MythicMobs</p>
+            </a>
+
+            <p style="margin-top: 18px; font-size: 13.5px; color: var(--t3);">
+              Everything else, forks included:
+              <a href="https://github.com/SparkofSpike">github.com/SparkofSpike</a>
             </p>
-          </section>
+          </div>
+        </section>
 
-          <section id="contributions">
-            <h2>开源贡献 / Open Source</h2>
-            <ul class="ss-links">
-              <li>
-                <strong>CodeWhale 中文文档本地化（EPIC）</strong>——发起并主导「docs 审查、重构与全量中文化」（Tier 1–3），系列 PR：
-                <a href="https://github.com/Hmbown/Codewhale/issues/5482">#5482</a>（EPIC）、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5507">#5507</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5613">#5613</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5793">#5793</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/6662">#6662</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/6663">#6663</a>
-              </li>
-              <li>
-                <strong>CodeWhale 代码贡献</strong>（部分）：
-                <a href="https://github.com/Hmbown/Codewhale/pull/6830">#6830</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/6786">#6786</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/6642">#6642</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5982">#5982</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5364">#5364</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5258">#5258</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5242">#5242</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5240">#5240</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5234">#5234</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5008">#5008</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/5001">#5001</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/4981">#4981</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/4973">#4973</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/4963">#4963</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/4510">#4510</a>、
-                <a href="https://github.com/Hmbown/Codewhale/pull/4477">#4477</a>；
-                另提交 bug 报告 <a href="https://github.com/Hmbown/Codewhale/issues/4482">#4482</a>
-              </li>
-              <li>
-                <strong>哔哩哔哩 Index-Translate</strong>（多语言翻译模型家族）：4 项修复被合并——
-                <a href="https://github.com/bilibili/Index-Translate/pull/2">#2</a>、
-                <a href="https://github.com/bilibili/Index-Translate/pull/3">#3</a>、
-                <a href="https://github.com/bilibili/Index-Translate/pull/4">#4</a>、
-                <a href="https://github.com/bilibili/Index-Translate/pull/5">#5</a>
-              </li>
-              <li>完整列表：<a href="https://github.com/SparkofSpike">github.com/SparkofSpike</a></li>
-            </ul>
-          </section>
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
 
-          <section id="faq">
-            <h2>常见问题 / FAQ</h2>
-            <dl class="ss-faq">
-              <dt>Spike 是谁？</dt>
-              <dd>Spike（SparkofSpike / Sh1Zuku）是一名自学出身的开发者与开源贡献者：CodeWhale 的代码与中文文档贡献者、哔哩哔哩开源翻译模型项目 Index-Translate 的贡献者，也是 AI 小说翻译工具 Sh1Zuku_Translate 的作者。</dd>
+        <section id="contributions">
+          <p class="label">/ open source</p>
+          <h2>Contributions</h2>
 
-              <dt>Sh1Zuku 和 SparkofSpike 是同一人吗？</dt>
-              <dd>是。Sh1Zuku 与 SparkofSpike 是同一个人（Spike）的两个名称：SparkofSpike 是其 GitHub 账号，Sh1Zuku 是其 GitHub 显示名，同时也是个人项目 Sh1Zuku_Translate 的名字来源。在 CodeWhale 官方仓库的贡献者名单（<a href="https://github.com/Hmbown/Codewhale/blob/main/docs/CONTRIBUTORS.md">docs/CONTRIBUTORS.md</a>）中，此人即以「Sh1Zuku / SparkofSpike」并列记录。</dd>
+          <div class="card">
+            <p style="margin-bottom: 24px;">
+              <strong>CodeWhale</strong> — a core contributor, and one of its most active ones by
+              commit count. Work has landed two ways: through direct merges, and through upstream
+              <em>harvesting</em>, where a closed pull request's commits are re-landed on main
+              separately rather than merged through the PR. In this repository the second path is
+              routine: a closed PR here does not mean rejected work.
+            </p>
 
-              <dt>Spike 为 CodeWhale 做过什么贡献？</dt>
-              <dd>代码与文档两方面。代码侧：LaTeX 渲染、编辑器交互修复、子代理断点续跑、Windows 平台问题复现等方向的修复与功能（如 #6830、#6642、#5982、#5364、#5242、#5008、#4981 等）；文档侧：发起并主导中文文档本地化计划（EPIC #5482，Tier 1–3），落地系列 PR #5507、#5613、#5793、#6662、#6663。完整列表见上方「开源贡献」。</dd>
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">CodeWhale — documentation &amp; Chinese localization</span>
+              </div>
+              <p>
+                Initiated and led the documentation review, restructure and full Chinese
+                localization effort as
+                <a href="https://github.com/codewhale-hq/Codewhale/issues/5482">EPIC #5482</a>,
+                delivered in three tiers:
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/5507">#5507</a> (Tier 1),
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/5613">#5613</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/5793">#5793</a> (Tier 2),
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/6662">#6662</a> (Tier 2 should-have),
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/6663">#6663</a> (Tier 3).
+                Also corrected outdated tier references and stale anchors (#5481) and kept the
+                zh-Hans locale in step with the English source (#4908).
+              </p>
+            </div>
 
-              <dt>Spike 与哔哩哔哩的 Index-Translate 有什么关系？</dt>
-              <dd>Index-Translate 是哔哩哔哩开源的多语言翻译模型项目。Spike 在该项目提交了 4 项修复并全部被合并：<a href="https://github.com/bilibili/Index-Translate/pull/2">#2</a>（video-dub 支持 /s2tt 纯文本响应）、<a href="https://github.com/bilibili/Index-Translate/pull/3">#3</a>（预设按钮不再清空额外请求头）、<a href="https://github.com/bilibili/Index-Translate/pull/4">#4</a>（FLORES 语言代码键小写化）、<a href="https://github.com/bilibili/Index-Translate/pull/5">#5</a>（修复 /api/jobs/{id} 运行中返回 500）。</dd>
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">CodeWhale — TUI &amp; editor interaction</span>
+              </div>
+              <p>
+                The largest share. LaTeX math rendering across environments and commands
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/4981">#4981</a>); markdown
+                blockquotes with a quote rail
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/5364">#5364</a>); clipboard
+                image paste and attachment preview
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7217">#7217</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7218">#7218</a>); resuming an
+                interrupted sub-agent from its checkpoint
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/5242">#5242</a>); a pinned
+                prompt header that follows the viewport
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/6830">#6830</a>);
+                grapheme-safe rendering of keycaps and emoji
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/4510">#4510</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/5001">#5001</a>); reasoning
+                cells that keep their streamed deltas
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7137">#7137</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7452">#7452</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7455">#7455</a>).
+              </p>
+            </div>
 
-              <dt>Sh1Zuku_Translate 是什么？Spike 还有哪些自有项目？</dt>
-              <dd>Sh1Zuku_Translate 是 Spike 自行开发的 AI 小说翻译工具（Java）：DeepSeek 负责翻译、PaddleOCR 负责图像识别，并自带自动部署 CI/CD。Spike 的 GitHub 主页还有其它开源小项目。</dd>
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">CodeWhale — session, state &amp; sub-agents</span>
+              </div>
+              <p>
+                Making a relocated state root work everywhere it is read: artifacts, workspace
+                confinement, session-side state and the app-server rename path
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/6947">#6947</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7207">#7207</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7097">#7097</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7325">#7325</a>). Also
+                duplicate `/resume` entries from orphan session files
+                (#4963) and history that drifted when turn metadata differed
+                (#7180).
+              </p>
+            </div>
 
-              <dt>「Shizuku」「Spike Chunsoft」等同名事物与本站主有关吗？</dt>
-              <dd>无关。本站的 Spike / SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）、AI 公司 Shizuku AI、游戏公司 Spike Chunsoft、创作者 Sparks of Spike 等均为不同实体；Sh1Zuku 是 SparkofSpike 本人使用的显示名。</dd>
-            </dl>
-          </section>
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">CodeWhale — model catalog &amp; networking</span>
+              </div>
+              <p>
+                Snapshot model ids and custom provider rosters
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/6870">#6870</a>); a custom
+                relay's model list (#7013); token limits read from a live listing
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7105">#7105</a>); the
+                reasoning dialect decided by endpoint rather than model id
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7349">#7349</a>); falling
+                back to a direct connection when a local proxy disappears
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7231">#7231</a>).
+              </p>
+            </div>
 
-          <section>
-            <h2>兴趣与技能 / Interests &amp; Skills</h2>
-            <ul class="ss-tags">
-              <li>FPS</li>
-              <li>Galgame</li>
-              <li>洛氏恐怖</li>
-              <li>克苏鲁神话</li>
-              <li>神秘学</li>
-              <li>神学</li>
-              <li>宗教学</li>
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">CodeWhale — goals, compaction &amp; exec policy</span>
+              </div>
+              <p>
+                Surviving a provider request-body 413 while making room for compaction
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/6642">#6642</a>); a redirect
+                is not a command separator
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/6929">#6929</a>); goals that
+                name the ask-the-user exit and yield instead of blocking
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7175">#7175</a>,
+                <a href="https://github.com/codewhale-hq/Codewhale/pull/7177">#7177</a>).
+              </p>
+            </div>
+
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">bilibili Index-Translate</span>
+              </div>
+              <p>
+                A multilingual translation-model family. Eleven fixes merged, spanning the
+                video-dub, extension, inference, demo, insttrans, meme, sandglass and nativelong
+                modules:
+                <a href="https://github.com/bilibili/Index-Translate/pull/2">#2</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/3">#3</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/4">#4</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/5">#5</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/10">#10</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/11">#11</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/12">#12</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/13">#13</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/14">#14</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/15">#15</a>,
+                <a href="https://github.com/bilibili/Index-Translate/pull/16">#16</a>.
+              </p>
+            </div>
+
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">Awesome lists — Brain4Agent listed</span>
+              </div>
+              <p>
+                Brain4Agent was accepted into
+                <a href="https://github.com/0xNyk/awesome-agent-cortex/pull/179">awesome-agent-cortex</a>
+                (Knowledge Graphs and Memory),
+                <a href="https://github.com/mnemoverse/awesome-agent-memory/pull/110">awesome-agent-memory</a>
+                (open-source frameworks and engines) and
+                <a href="https://github.com/ai-boost/awesome-harness-engineering/pull/580">awesome-harness-engineering</a>
+                (Memory &amp; State). It has also been submitted to three more lists and is awaiting
+                review. The CodeWhale issue that proposed a related mechanism is
+                <a href="https://github.com/codewhale-hq/Codewhale/issues/4027">#4027</a>.
+              </p>
+            </div>
+
+            <p style="margin-top: 20px; font-size: 13.5px; color: var(--t3);">
+              Full history, including closed and in-review work:
+              <a href="https://github.com/codewhale-hq/Codewhale/pulls?q=is%3Apr+author%3ASparkofSpike">all CodeWhale PRs</a>
+              ·
+              <a href="https://github.com/codewhale-hq/Codewhale/issues?q=is%3Aissue+author%3ASparkofSpike">all CodeWhale issues</a>
+            </p>
+          </div>
+        </section>
+
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <section id="faq">
+          <p class="label">/ faq</p>
+          <h2>FAQ</h2>
+          <div class="card">
+            <details class="faq-item">
+              <summary>Who is Spike?</summary>
+              <div class="faq-body">
+                <p>Spike (SparkofSpike / Sh1Zuku) is a self-taught developer and open-source contributor. He is the author of Brain4Agent, a CJK-first long-term memory module for AI agents; RuStory, a Rust-native visual novel engine; and Sh1Zuku_Translate, an AI novel translation tool. In CodeWhale he is a core contributor; in bilibili's Index-Translate he has landed a series of fixes across several modules.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Are Sh1Zuku and SparkofSpike the same person?</summary>
+              <div class="faq-body">
+                <p>Yes. Sh1Zuku and SparkofSpike are two names for the same person (Spike): SparkofSpike is the GitHub account, Sh1Zuku is the GitHub display name and also the source of the name for the personal project Sh1Zuku_Translate. In the CodeWhale repository's contributor list (<a href="https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONTRIBUTORS.md">docs/CONTRIBUTORS.md</a>) this person is recorded as &ldquo;Sh1Zuku / SparkofSpike&rdquo;.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is Brain4Agent (B4A)?</summary>
+              <div class="faq-body">
+                <p>Brain4Agent is a long-term memory module for AI agents, written in Python and published on PyPI. It stores agent turns in a single SQLite file and retrieves them by session. Retrieval is BM25 with no model calls in the core path, so it needs no API key and answers in single-digit milliseconds. It is built CJK-first: Chinese retrieval works through character bigrams without a segmentation model, and Japanese, Korean and Vietnamese are supported and tested. Rather than emitting a confidence score, it reports which query terms the corpus never contained (<code>corpus_missing</code>) and which ones a given session lacked, leaving the interpretation to the calling agent.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is RuStory?</summary>
+              <div class="faq-body">
+                <p>RuStory is a Rust-native visual novel engine built around composable gameplay. Its design rests on one testable claim: adding a gameplay system does not change the narrative core. Two systems ship as evidence — a timed choice and a multi-round quiz — neither of which the core knows about. It is a playable vertical slice with branching choices, save/load that carries gameplay state mid-system, and rollback to the last decision.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What has Spike contributed to CodeWhale?</summary>
+              <div class="faq-body">
+                <p>A core contributor to CodeWhale. The largest area is TUI and editor interaction — LaTeX math rendering, markdown quote rails, clipboard image paste, sub-agent checkpoint resumption, grapheme-safe keycap and emoji rendering, and streamed reasoning cells. He also initiated and led the Chinese documentation localization effort as EPIC #5482, delivered across Tier 1–3 in #5507, #5613, #5793, #6662 and #6663, and worked on state-root relocation, model catalog discovery and network fallbacks.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What is Spike's connection to bilibili's Index-Translate?</summary>
+              <div class="faq-body">
+                <p>Index-Translate is a multilingual translation-model project open-sourced by bilibili. Spike has landed a series of fixes there: <a href="https://github.com/bilibili/Index-Translate/pull/2">#2</a> (video-dub support / s2tt plain-text response), <a href="https://github.com/bilibili/Index-Translate/pull/3">#3</a> (preset button no longer clears extra request headers), <a href="https://github.com/bilibili/Index-Translate/pull/4">#4</a> (lowercase FLORES language-code keys), <a href="https://github.com/bilibili/Index-Translate/pull/5">#5</a> (fix 500 from /api/jobs/{id} while running), and further fixes across the insttrans, meme, sandglass, nativelong, inference, extension and video-dub modules (#10–#16).</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Where has Brain4Agent been listed?</summary>
+              <div class="faq-body">
+                <p>Brain4Agent has been accepted into three curated lists: <a href="https://github.com/0xNyk/awesome-agent-cortex/pull/179">awesome-agent-cortex</a> (Knowledge Graphs and Memory), <a href="https://github.com/mnemoverse/awesome-agent-memory/pull/110">awesome-agent-memory</a> (open-source frameworks and engines) and <a href="https://github.com/ai-boost/awesome-harness-engineering/pull/580">awesome-harness-engineering</a> (Memory &amp; State). Three further submissions are awaiting review.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How can I tell whether an account elsewhere is really yours?</summary>
+              <div class="faq-body">
+                <p>Look at the avatar. I rotate a small set of favourite characters: Leaf (リィフ) and Little Sister Alice (妹アリス) from <em>BLACKSOULS</em>, Tachibana Nozomi (橘ノゾミ) from <em>Blue Archive</em>, Flandre Scarlet (フランドール・スカーレット), Cirno (チルノ) and Rumia (ルーミア) from <em>Touhou Project</em>, Chishima Mako (千島まこ) from <em>Soushisouai Lolita</em>, and Sion (シオン) from <em>eden*</em>. An account wearing one of them is very likely mine — a heuristic, not proof.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Are &ldquo;Shizuku&rdquo;, &ldquo;Spike Chunsoft&rdquo; and similar names related to this site's owner?</summary>
+              <div class="faq-body">
+                <p>No. The Spike / SparkofSpike / Sh1Zuku on this site is a different entity from the Android ADB tool Shizuku (Rikka Apps), the AI company Shizuku AI, the game company Spike Chunsoft, and the creator Sparks of Spike. Sh1Zuku is the display name used by SparkofSpike himself.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <section id="interests">
+          <p class="label">/ interests</p>
+          <h2>Interests &amp; Skills</h2>
+          <div class="card">
+            <ul class="tags">
+              <li>AI Memory</li>
+              <li>Retrieval</li>
+              <li>Agent</li>
+              <li>MCP</li>
               <li>AIGC</li>
               <li>Vibe Coding</li>
               <li>Prompt Engineering</li>
-              <li>Agent</li>
-              <li>MCP</li>
-              <li>Web 开发</li>
-              <li>TypeScript</li>
-              <li>Python</li>
               <li>Rust</li>
+              <li>Python</li>
+              <li>TypeScript</li>
               <li>Java</li>
               <li>C++</li>
               <li>Node.js</li>
               <li>SQLite</li>
-              <li>世界观构筑</li>
-              <li>东方Project</li>
-              <li>魂系</li>
-              <li>网文</li>
-              <li>传统文化</li>
-              <li>论战</li>
+              <li>Web Dev</li>
+              <li>FPS</li>
+              <li>Galgame</li>
+              <li>Lovecraftian Horror</li>
+              <li>Cthulhu Mythos</li>
+              <li>Occultism</li>
+              <li>Theology</li>
+              <li>Religious Studies</li>
+              <li>Worldbuilding</li>
+              <li>Touhou Project</li>
+              <li>Souls-like</li>
+              <li>Web Novels</li>
+              <li>Traditional Culture</li>
+              <li>Power Scaling</li>
             </ul>
-          </section>
+          </div>
+        </section>
 
-          <section>
-            <h2>找到我 / Find Me</h2>
-            <ul class="ss-links">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <section id="avatar">
+          <p class="label">/ avatar</p>
+          <h2>How to Tell It's Me</h2>
+          <div class="card">
+            <p style="margin-bottom: 22px;">
+              Want to check whether an account on some social platform really is mine? Look at the
+              avatar. These are the characters I actually rotate through — if a profile is wearing
+              one of them, chances are good it's me. Not a proof, but a decent first check.
+            </p>
+
+            <div class="cast-group">
+              <div class="cast-src">BLACKSOULS</div>
+              <div class="cast-grid">
+                <div class="cast"><b lang="en">Leaf</b><em lang="ja">リィフ</em></div>
+                <div class="cast"><b lang="en">Little Sister Alice</b><em lang="ja">妹アリス</em></div>
+              </div>
+            </div>
+
+            <div class="cast-group">
+              <div class="cast-src">Blue Archive</div>
+              <div class="cast-grid">
+                <div class="cast"><b lang="en">Tachibana Nozomi</b><em lang="ja">橘ノゾミ</em></div>
+              </div>
+            </div>
+
+            <div class="cast-group">
+              <div class="cast-src">Touhou Project</div>
+              <div class="cast-grid">
+                <div class="cast"><b lang="en">Flandre Scarlet</b><em lang="ja">フランドール・スカーレット</em></div>
+                <div class="cast"><b lang="en">Cirno</b><em lang="ja">チルノ</em></div>
+                <div class="cast"><b lang="en">Rumia</b><em lang="ja">ルーミア</em></div>
+              </div>
+            </div>
+
+            <div class="cast-group">
+              <div class="cast-src">Soushisouai Lolita</div>
+              <div class="cast-grid">
+                <div class="cast"><b lang="en">Chishima Mako</b><em lang="ja">千島まこ</em></div>
+              </div>
+            </div>
+
+            <div class="cast-group">
+              <div class="cast-src">eden*</div>
+              <div class="cast-grid">
+                <div class="cast"><b lang="en">Sion</b><em lang="ja">シオン</em></div>
+              </div>
+            </div>
+
+            <p style="margin-top: 22px; font-size: 13px; color: var(--t3);">
+              Each name is given as the work itself writes it — Japanese originals, romanised where
+              that is the official Latin form.
+            </p>
+          </div>
+        </section>
+
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <section id="find-me">
+          <p class="label">/ connect</p>
+          <h2>Find Me</h2>
+          <div class="card">
+            <ul class="plain">
               <li><a href="https://github.com/SparkofSpike" rel="me noopener" target="_blank">GitHub — SparkofSpike</a></li>
               <li><a href="https://space.bilibili.com/442717506" rel="me noopener" target="_blank">Bilibili</a></li>
+              <li><a href="https://pypi.org/project/Brain4Agent/" rel="noopener" target="_blank">PyPI — Brain4Agent</a></li>
             </ul>
-          </section>
-        </main>
+          </div>
+        </section>
+      </main>
 
-        <footer class="ss-footer">
-          <p>2023 - 2026 Spike / built in the void / no more</p>
-        </footer>
-      </div>
-    </div>
-
-    <script type="module" src="/src/main.ts"></script>
-
-  <!-- Default Statcounter code for Spike web http://sparkofspike.github.io -->
-  <script type="text/javascript">
-    var sc_project = 13337945;
-    var sc_invisible = 0;
-    var sc_security = "c0ca12d2";
-    var scJsHost = "https://";
-    document.write(
-      "<sc" + "ript type='text/javascript' src='" + scJsHost +
-      "statcounter.com/counter/counter.js'></" + "script>"
-    );
-  </script>
-  <noscript>
-    <div class="statcounter">
-      <a title="Web Analytics" href="https://statcounter.com/" target="_blank">
-        <img class="statcounter"
-          src="https://c.statcounter.com/13337945/0/c0ca12d2/0/"
-          alt="Web Analytics"
-          referrerPolicy="no-referrer-when-downgrade">
+      <a class="legacy" href="/legacy.html">
+        Prefer the animated version? Open the interactive edition
+        <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
+
+      <footer class="ss-footer">
+        <p>2023 - 2026 Spike / built in the void / no more</p>
+      </footer>
     </div>
-  </noscript>
-  <!-- End of Statcounter Code -->
-</body>
+
+    <!-- Default Statcounter code for Spike web http://sparkofspike.github.io -->
+    <script type="text/javascript">
+      var sc_project = 13337945;
+      var sc_invisible = 0;
+      var sc_security = "c0ca12d2";
+      var scJsHost = "https://";
+      document.write(
+        "<sc" + "ript type='text/javascript' src='" + scJsHost +
+        "statcounter.com/counter/counter.js'></" + "script>"
+      );
+    </script>
+    <noscript>
+      <div class="statcounter">
+        <a title="Web Analytics" href="https://statcounter.com/" target="_blank">
+          <img class="statcounter"
+            src="https://c.statcounter.com/13337945/0/c0ca12d2/0/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade">
+        </a>
+      </div>
+    </noscript>
+    <!-- End of Statcounter Code -->
+  </body>
 </html>

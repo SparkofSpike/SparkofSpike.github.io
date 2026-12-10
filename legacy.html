@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      交互版（旧版动态站）。
+      canonical 主页是 /index.html 的静态版本，本页只作为可选体验存在，
+      不参与索引，避免与静态主页产生重复内容竞争。
+    -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#050008" />
+
+    <title>Spike — Legacy Interactive Edition</title>
+    <meta
+      name="description"
+      content="Interactive (legacy) version of Spike's personal site — animated starfield, tag cloud and language toggle. The canonical, text-first version lives at https://sparkofspike.github.io/."
+    />
+    <link rel="canonical" href="https://sparkofspike.github.io/" />
+
+    <style>
+      /* 防白闪：Vue 挂载前先铺好深色底 */
+      html,
+      body {
+        margin: 0;
+        background: #050008;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+
+    <!-- Default Statcounter code for Spike web http://sparkofspike.github.io -->
+    <script type="text/javascript">
+      var sc_project = 13337945;
+      var sc_invisible = 0;
+      var sc_security = "c0ca12d2";
+      var scJsHost = "https://";
+      document.write(
+        "<sc" + "ript type='text/javascript' src='" + scJsHost +
+        "statcounter.com/counter/counter.js'></" + "script>"
+      );
+    </script>
+    <noscript>
+      <div class="statcounter">
+        <a title="Web Analytics" href="https://statcounter.com/" target="_blank">
+          <img class="statcounter"
+            src="https://c.statcounter.com/13337945/0/c0ca12d2/0/"
+            alt="Web Analytics"
+            referrerPolicy="no-referrer-when-downgrade">
+        </a>
+      </div>
+    </noscript>
+    <!-- End of Statcounter Code -->
+  </body>
+</html>

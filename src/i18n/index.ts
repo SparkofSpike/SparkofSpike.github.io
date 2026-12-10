@@ -74,7 +74,7 @@ const messages: Record<Locale, Record<string, string>> = {
     'social.label': '/ connect',
     'social.title': 'Find Me',
 
-    'footer.year': '2024 - 2026 Spike',
+    'footer.year': '2023 - 2026 Spike',
     'footer.built': 'built in the void',
     'footer.note': 'no more',
   },
