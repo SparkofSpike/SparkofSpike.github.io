@@ -78,7 +78,7 @@ CSS `::before` 的加号，展开时旋转 45° 变成叉，浏览器默认三�
    `#7219`、`#7323`、`#7689`、`#7691` 的内容都在 `main` 里，但这些 PR 从未被 merge。
    只数 merged PR 会**低估**实际工作。
 2. **commit 排名不是看上去那样。**`contributors` 里按原始 commit 数排第 4，但按人类算是第 3：
-   `Hmbown`（Hunter Bown，项目所有者）7392、`aboimpinto`（真实人类）255、
+   `Hmbown`（Hunter Bown，项目发起人）7392、`aboimpinto`（真实人类）255、
    `dependabot[bot]`（机器人）186、然后才是 `SparkofSpike` 167。排除机器人，Paulo 仍在前面。
    「仅次于 Hunter」**不准确**。
 

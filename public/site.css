@@ -440,6 +440,71 @@ strong { color: var(--t1); font-weight: 600; }
   color: var(--t2);
 }
 
+/* ===== 折叠区（#interests / #avatar）：外观等同普通 section，收起时只留一行标题 ===== */
+.hobby {
+  display: block;
+  border: 0;
+}
+.hobby > summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  color: var(--t1);
+  border-radius: 8px;
+}
+.hobby > summary::-webkit-details-marker { display: none; }
+.hobby > summary::marker { content: ""; }
+.hobby > summary > .label {
+  flex: none;
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: var(--t3);
+}
+.hobby > summary > .hint {
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--t3);
+}
+.hobby > summary::after {
+  content: "+";
+  flex: none;
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--t3);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.hobby[open] > summary::after {
+  transform: rotate(45deg);
+}
+.hobby > summary:hover { color: var(--gold-soft); }
+.hobby > summary:hover::after { color: var(--gold); }
+.hobby > summary:focus-visible {
+  outline: 2px solid rgba(201, 168, 76, 0.55);
+  outline-offset: 3px;
+}
+.hobby > .card { margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .hobby > summary { font-size: 22px; gap: 0 10px; }
+  .hobby > summary > .hint { font-size: 12px; }
+}
+
 /* ===== FAQ（原生 details 折叠，无 JS） ===== */
 .faq-item {
   border-bottom: 1px solid rgba(201, 168, 76, 0.09);

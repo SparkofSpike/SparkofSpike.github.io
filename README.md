@@ -86,7 +86,7 @@ the numbers unreliable in a way that hurt more than helped:
    their content in `main` without ever being merged through the PR. Counting only merged PRs
    therefore *undercounts* the real work.
 2. **Commit rank is not what it looks like.** `contributors` puts SparkofSpike 4th by raw commit
-   count, but 3rd among humans: `Hmbown` (Hunter Bown, project owner) 7392, `aboimpinto` (a real
+   count, but 3rd among humans: `Hmbown` (Hunter Bown, the project's founder) 7392, `aboimpinto` (a real
    person) 255, `dependabot[bot]` 186 (a bot), then `SparkofSpike` 167. Excluding the bot still
    leaves Paulo ahead. "Second only to Hunter" is **not** accurate.
 
@@ -162,8 +162,38 @@ Self-check: after `npm run build`, confirm every static page contains its copy *
 executing JavaScript, and that `dist/legacy.html` still mounts Vue.
 
 ```bash
-node scripts/verify-dist.mjs   # serves dist/ and asserts everything (265 checks)
+node scripts/verify-dist.mjs   # serves dist/ and asserts everything (340 checks)
 ```
+
+## Content weighting — contributions first, hobbies folded
+
+The site is deliberately weighted toward open-source and engineering work, because that is what
+AI engines and search engines should say about the site's owner. Personal hobbies and subculture
+material is **kept but demoted**, not deleted:
+
+- **Not in the machine-readable core.** `Person.knowsAbout` on both homepages lists only
+  engineering topics. `Person.description`, `og:description` and `twitter:description` carry no
+  competitive rank (VALORANT Immortal / CS S+ / Overwatch Grandmaster) and no subculture preferences.
+- **Not in the FAQ body.** The FAQ no longer has an avatar-identification question; that content
+  lives in the folded `#avatar` block instead. Two contribution questions were added in its place:
+  "What are Spike's main open-source contributions?" and "Is Spike a maintainer or just a
+  contributor?"
+- **Folded, not hidden.** `#interests` and `#avatar` are native `<details>` blocks
+  (`details.hobby`). Collapsed `<details>` content stays in the DOM, so crawlers and LLMs still
+  read it — it simply stops being the page's main subject.
+- **Contributions come first.** In `<main>` the order is about → contributions → projects →
+  writing → faq → interests → avatar → find-me. Contributions deliberately precedes your own
+  projects: the point is to lead with work on other people's projects.
+- **Contribution entities exist.** `SoftwareSourceCode` nodes for `#codewhale` and
+  `#index-translate` sit alongside the four own-project nodes, plus a `CollectionPage`
+  `#contributions` that ties them together.
+
+`verify-dist.mjs` enforces this with the "内容权重" assertions: hobby words reappearing in
+`knowsAbout`, a rank reappearing in `Person.description`, the FAQ losing its contribution
+questions, or `contributions` drifting after `projects` will all fail the build check.
+
+If you ever add a real hobby section (a proper page rather than a folded block), move it to its own
+URL and keep `llms.txt` and `Person.knowsAbout` clean.
 
 ## Adding a post
 

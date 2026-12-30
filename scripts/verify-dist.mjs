@@ -62,13 +62,13 @@ check('/ 含 JSON-LD Person', home.body.includes('"@type": "Person"'))
 check('/ 含 JSON-LD SoftwareSourceCode', home.body.includes('"@type": "SoftwareSourceCode"'))
 check('/ 含 StatCounter', home.body.includes('sc_project'))
 
-// 贡献区：不列具体计数，改为定性表述 + 说明 harvest 机制
+// 贡献区：不列具体计数，只作定性陈述
 check('/ 无统计条（已去具体数字）', !home.body.includes('class="stats"'))
 check('/ 无主题计数', !home.body.includes('class="topic-count"'))
 check('/ 无 "N merged" 残留计数', !/\(\d+ merged\)/.test(home.body))
 check('/ 定性表述：核心贡献者', /core contributor/i.test(home.body))
-check('/ 说明 harvest 机制', /harvest/i.test(home.body))
-check('/ 说明 closed 不等于被拒', /closed PR here does not mean rejected/i.test(home.body))
+check('/ 不解释 harvest（避免为 closed PR 预设辩护）', !/harvest/i.test(home.body))
+check('/ 不解释 closed PR（避免自我辩护）', !/closed PR here does not mean rejected/i.test(home.body))
 for (const n of ['5482', '5507', '5613', '5793', '6662', '6663', '4981', '6830', '7217', '6929']) {
   const inPull = home.body.includes(`/Codewhale/pull/${n}`)
   const inIssue = home.body.includes(`/Codewhale/issues/${n}`)
@@ -85,10 +85,10 @@ check('/ 含 awesome-harness-engineering', home.body.includes('awesome-harness-e
 
 // FAQ 必须默认折叠：用 details，且无 open 属性
 const homeDetails = (home.body.match(/<details class="faq-item">/g) || []).length
-check(`/ FAQ 用 details 折叠（${homeDetails} 项）`, homeDetails === 9)
+check(`/ FAQ 用 details 折叠（${homeDetails} 项）`, homeDetails === 10)
 check('/ FAQ 默认全收起（无 open 属性）', !/<details class="faq-item"\s+open/.test(home.body))
 check('/ FAQ 无旧 dl 结构残留', !home.body.includes('<dl class="faq">'))
-check('/ FAQ 含 summary', (home.body.match(/<summary>/g) || []).length === 9)
+check('/ FAQ 含 summary（10 条问答 + 2 个爱好折叠区）', (home.body.match(/<summary>/g) || []).length === 12)
 check('/ 含 FAQPage 结构化数据', home.body.includes('"@type": "FAQPage"'))
 check('/ 无旧仓库路径 Hmbown', !home.body.includes('Hmbown/Codewhale'))
 check('/ 使用新仓库路径 codewhale-hq', home.body.includes('codewhale-hq/Codewhale'))
@@ -112,6 +112,8 @@ for (const t of ['BLACKSOULS', 'Blue Archive', 'Touhou Project', 'eden*']) {
 check('/ 头像区块含 相思相爱洛丽塔', home.body.includes('相思相爱洛丽塔'))
 check('/ 无错字 相识相爱', !home.body.includes('相识相爱'))
 check('/ 含 avatar 锚点', home.body.includes('id="avatar"'))
+check('/ #avatar 已改为折叠区（details）', /<details class="hobby" id="avatar">/.test(home.body))
+check('/ #interests 已改为折叠区（details）', /<details class="hobby" id="interests">/.test(home.body))
 
 // 第二行必须是日文原名（不是中文/罗马字）
 const JA_NAMES = ['リィフ', '妹アリス', '橘ノゾミ', 'フランドール・スカーレット', 'チルノ', 'ルーミア', '千島まこ', 'シオン']
@@ -149,12 +151,12 @@ check('/zh.html 含旧版链接 /legacy.html', zh.body.includes('href="/legacy.h
 check('/zh.html 含 JSON-LD Person', zh.body.includes('"@type": "Person"'))
 check('/zh.html 含 StatCounter', zh.body.includes('sc_project'))
 
-// 中文页同样：无计数，定性表述 + harvest 说明
+// 中文页同样：无计数，只作定性陈述
 check('/zh.html 无统计条', !zh.body.includes('class="stats"'))
 check('/zh.html 无主题计数', !zh.body.includes('class="topic-count"'))
 check('/zh.html 无残留计数', !/（\d+ 个已合并）/.test(zh.body))
 check('/zh.html 定性表述：核心贡献者', zh.body.includes('核心贡献者'))
-check('/zh.html 说明 harvest 机制', zh.body.includes('收割'))
+check('/zh.html 不解释 harvest', !zh.body.includes('收割'))
 const zhItSet = new Set((zh.body.match(/bilibili\/Index-Translate\/pull\/(\d+)/g) || [])
   .map((s) => s.match(/(\d+)$/)[1]))
 check(`/zh.html Index-Translate 覆盖 ${zhItSet.size} 个不同 PR`, zhItSet.size >= 11)
@@ -172,13 +174,15 @@ for (const t of ['BLACKSOULS', '碧蓝档案', '东方Project', 'eden*']) {
 check('/zh.html 含 相思相爱洛丽塔', zh.body.includes('相思相爱洛丽塔'))
 check('/zh.html 无错字 相识相爱', !zh.body.includes('相识相爱'))
 check('/zh.html 含 avatar 锚点', zh.body.includes('id="avatar"'))
+check('/zh.html #avatar 已改为折叠区', /<details class="hobby" id="avatar">/.test(zh.body))
+check('/zh.html #interests 已改为折叠区', /<details class="hobby" id="interests">/.test(zh.body))
 for (const ja of JA_NAMES) {
   check(`/zh.html 头像日文行含 ${ja}`, zh.body.includes(ja))
 }
 check('/zh.html 无错误写法 リエフ', !zh.body.includes('リエフ'))
 
 const zhDetails = (zh.body.match(/<details class="faq-item">/g) || []).length
-check(`/zh.html FAQ 用 details 折叠（${zhDetails} 项）`, zhDetails === 9)
+check(`/zh.html FAQ 用 details 折叠（${zhDetails} 项）`, zhDetails === 10)
 check('/zh.html FAQ 默认全收起', !/<details class="faq-item"\s+open/.test(zh.body))
 check('/zh.html FAQ 无旧 dl 结构残留', !zh.body.includes('<dl class="faq">'))
 check('/zh.html 含 FAQPage 结构化数据', zh.body.includes('"@type": "FAQPage"'))
@@ -246,7 +250,7 @@ check('llms.txt 含 Brain4Agent', llms.body.includes('Brain4Agent'))
 check('llms.txt 含 RuStory', llms.body.includes('RuStory'))
 check('llms.txt 含中文主页地址', llms.body.includes('https://sparkofspike.github.io/zh.html'))
 check('llms.txt 无旧仓库路径', !llms.body.includes('Hmbown/Codewhale'))
-check('llms.txt 含 harvest 说明', llms.body.includes('harvest'))
+check('llms.txt 不解释 harvest', !llms.body.includes('harvest'))
 check('llms.txt 无具体计数', !/（\d+ 个已合并）/.test(llms.body))
 check('llms.txt 含头像图谱', llms.body.includes('头像图谱'))
 check('llms.txt 含 相思相爱洛丽塔 与日文原名',
@@ -394,6 +398,104 @@ for (const [label, r] of BLOG_PAGES) {
   check(`${label} 无隐藏文字注入（无 .sr-only 堆砌）`,
     !/SparkofSpike[\s,、]*SparkofSpike[\s,、]*SparkofSpike/.test(r.body))
 }
+
+/* ================= 内容权重：以开源贡献为主体 ================= */
+// 目标：AI/搜索引擎读到的实体与问答以贡献为主，个人爱好降级到折叠区。
+// 这些断言防止爱好词重新泄漏回 Person.knowsAbout 或 FAQ 主体。
+const HOBBY_WORDS = ['Galgame', 'Lovecraftian', 'Occultism', 'Theology', 'Religious Studies',
+  'BLACKSOULS', 'Blue Archive', 'Touhou Project', 'VALORANT', 'Grandmaster', 'Worldbuilding',
+  'GalGame', '洛氏恐怖', '克苏鲁', '神秘学', '神学', '宗教学', '碧蓝档案', '东方Project', '无畏契约', '守望先锋', '世界观构筑']
+
+for (const [label, r, kws] of [['/', home, HOBBY_WORDS], ['/zh.html', zh, ['洛氏恐怖', '克苏鲁', '神秘学', '神学', '宗教学', '碧蓝档案', '东方Project', '无畏契约', '守望先锋', '世界观构筑']]]) {
+  const ld = JSON.parse(r.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  const per = ld['@graph'].find((x) => x['@type'] === 'Person')
+  const ka = per.knowsAbout || []
+  const leaked = ka.filter((k) => kws.some((w) => k.toLowerCase().includes(w.toLowerCase())))
+  check(`${label} Person.knowsAbout 不含爱好词（实得 ${leaked.join('/') || '无'}）`, leaked.length === 0)
+  check(`${label} Person.description 不含段位`, !/Immortal|Grandmaster|神话段位|单排宗师|CS S\+/.test(per.description))
+
+  // FAQPage 主体必须是贡献相关问答
+  const faq = ld['@graph'].find((x) => x['@type'] === 'FAQPage')
+  const qs = faq.mainEntity.map((q) => q.name)
+  check(`${label} FAQPage 有 ${qs.length} 条问答`, qs.length === 10)
+  const contribQs = qs.filter((q) => /contribut|maintain|open-source|贡献|维护者/.test(q))
+  check(`${label} FAQPage 含 >=2 条贡献主线问答（实得 ${contribQs.length}）`, contribQs.length >= 2)
+  const hobbyQs = qs.filter((q) => /avatar|account|头像|账号/.test(q))
+  check(`${label} FAQPage 不再含头像辨识问答`, hobbyQs.length === 0)
+
+  // 贡献实体必须存在且指向真实仓库
+  const types = ld['@graph'].map((x) => x['@type'])
+  check(`${label} 含 SoftwareSourceCode 实体`, types.includes('SoftwareSourceCode'))
+  check(`${label} 含 CollectionPage 贡献集合`, types.includes('CollectionPage'))
+  check(`${label} 含 CodeWhale 实体`, r.body.includes('"@id": "https://sparkofspike.github.io/#codewhale"'))
+  check(`${label} 含 Index-Translate 实体`, r.body.includes('"@id": "https://sparkofspike.github.io/#index-translate"'))
+}
+
+// 贡献定位：陈述身份，不写会过期的计数
+// 曾踩过的坑：在 FAQ 里写死「243 commits / 第二大贡献者 / 11 项修复」，
+// 这些数字每次提交都会变。README 早已规定「不写计数」，此处一并守住。
+for (const [label, r] of [['/', home], ['/zh.html', zh]]) {
+  // 不得自我降格式免责声明
+  check(`${label} 无「无 push/无合并权」式声明`,
+    !/no push and no merge rights|没有 push、没有合并权/.test(r.body))
+  check(`${label} 无「贡献者而非维护者」式自我降格`,
+    !/contributor, not a maintainer|贡献者而非维护者/.test(r.body))
+  check(`${label} 不误称仓库归 Hunter Bown 所有`,
+    !/repository is owned by Hunter Bown|仓库归 Hunter Bown 所有/.test(r.body))
+  // 必须正面陈述协作者身份
+  check(`${label} 写明 direct collaborator / 直接协作者`,
+    /direct collaborator|直接协作者/.test(r.body))
+
+  // 不写会过期的 commit 计数
+  const body = r.body.replace(/<script[\s\S]*?<\/script>/g, '')
+  check(`${label} 正文不出现 commit 计数`,
+    !/\b\d+\s*(commits?|次 Commit|commits counted)\b|commit 数计|by commit count|\d+\s*次提交/i.test(body))
+  check(`${label} 正文不出现第 N 名排位`,
+    !/second-largest contributor|第二大贡献者|全站第\s*\d/.test(body))
+  check(`${label} 正文不出现「N 项修复已合并」式计数`,
+    !/(eleven|\d+)\s+merged fixes|\d+\s*项修复已全部合并|提交的\s*\d+\s*项修复/.test(body))
+}
+
+// 中文文档负责人：这是可核查的具体事实，必须写在主页上
+// 依据（2026-12-30 核实）：docs/zh_hans 下 72 个文档；
+// .github/workflows/zh-hans-review-signal.yml 中 review.user.login == 'SparkofSpike'；
+// 该 workflow 对应的 zh-hans-review 是 protect-main ruleset 的 required status check。
+for (const [label, r, kws] of [
+  ['/', home, [/single-handedly localized every zh-Hans doc/i, /docs\/zh_hans/, /zh-hans-review/i]],
+  ['/zh.html', zh, [/独立负责全部中文文档/, /docs\/zh_hans/, /zh-hans-review|必需状态检查/]],
+]) {
+  for (const re of kws) {
+    check(`${label} 陈述中文文档负责人（${re.source.slice(0, 24)}…）`, re.test(r.body))
+  }
+  check(`${label} 说明中文改动必经其 review`,
+    /must pass his review|必须经他 review|必经其 review|必须通过的那道 review/.test(r.body))
+}
+
+// 重构类贡献必须出现在贡献区（不只是 refactor 前缀的 3 个）
+for (const [label, r, kws] of [
+  ['/', home, ['codewhale-tui-persistence','codewhale-tui-clipboard','codewhale-tui-support']],
+  ['/zh.html', zh, ['codewhale-tui-persistence','codewhale-tui-clipboard','codewhale-tui-support']],
+]) {
+  for (const k of kws) check(`${label} 贡献区列出拆分出的 crate ${k}`, r.body.includes(k))
+  for (const n of ['7871','7869','7866','7876','7877','7878','6661','7814']) {
+    check(`${label} 重构类 PR #${n}`, r.body.includes(`/Codewhale/pull/${n}`))
+  }
+}
+
+// 贡献区必须排在项目区之前（页面上先讲对外的开源工作）
+for (const [label, r] of [['/', home], ['/zh.html', zh]]) {
+  const c = r.body.indexOf('id="contributions"')
+  const p = r.body.indexOf('id="projects"')
+  check(`${label} contributions 排在 projects 之前`, c > 0 && p > 0 && c < p)
+}
+
+// llms.txt 同样以贡献为主体
+const llmsGuide = await get('/llms.txt')
+check('llms.txt 无段位残留', !/无畏契约神话|守望先锋单排|CS S\+/.test(llmsGuide.body))
+check('llms.txt 含维护者/贡献者区分', llmsGuide.body.includes('维护者'))
+check('llms.txt 贡献章节在自有项目之前',
+  llmsGuide.body.indexOf('## 开源贡献') > 0 &&
+  llmsGuide.body.indexOf('## 开源贡献') < llmsGuide.body.indexOf('## 自有项目'))
 
 /* ================= 中文编码完整性 ================= */
 // 防止 PowerShell ANSI 解码导致的字节级损坏（曾发生：定位→位位，截至→至至）

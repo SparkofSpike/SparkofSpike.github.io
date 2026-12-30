@@ -29,7 +29,7 @@
     <meta property="og:title" content="Spike — Sh1Zuku / SparkofSpike" />
     <meta
       property="og:description"
-      content="Self-taught developer and AIGC practitioner. Author of Brain4Agent (CJK-first agent memory) and RuStory (Rust visual novel engine). VALORANT Immortal, CS S+, Overwatch solo-queue Grandmaster."
+      content="Self-taught developer and open-source contributor. Author of Brain4Agent and RuStory. Direct collaborator on CodeWhale; contributor to bilibili's Index-Translate."
     />
     <meta property="og:url" content="https://sparkofspike.github.io/" />
     <meta property="og:image" content="https://sparkofspike.github.io/avata.png" />
@@ -40,7 +40,7 @@
     <meta name="twitter:title" content="Spike — Sh1Zuku / SparkofSpike" />
     <meta
       name="twitter:description"
-      content="Self-taught developer and AIGC practitioner. Author of Brain4Agent (CJK-first agent memory) and RuStory (Rust visual novel engine)."
+      content="Self-taught developer and open-source contributor. Author of Brain4Agent (CJK-first agent memory) and RuStory (Rust visual novel engine). Core contributor to CodeWhale."
     />
     <meta name="twitter:image" content="https://sparkofspike.github.io/avata.png" />
     <meta name="twitter:image:alt" content="Spike's avatar" />
@@ -77,30 +77,24 @@
             "url": "https://sparkofspike.github.io/",
             "image": "https://sparkofspike.github.io/avata.png",
             "jobTitle": "Technical Director",
-            "description": "Self-taught developer and AIGC practitioner; former project manager, current technical director. Author of Brain4Agent (a CJK-first long-term memory module for AI agents), RuStory (a Rust-native visual novel engine) and Sh1Zuku_Translate (an AI novel translation tool). Competitive FPS player (VALORANT Immortal, CS S+, Overwatch solo-queue Grandmaster). Long-time enthusiast of Galgame, Lovecraftian horror, occultism, theology and religious studies. Active contributor to CodeWhale and to bilibili's Index-Translate.",
+            "description": "Self-taught developer and open-source contributor; former project manager, current technical director. Author of Brain4Agent, a CJK-first long-term memory module for AI agents, and RuStory, a Rust-native visual novel engine. Direct collaborator on CodeWhale, where he led the documentation restructure and full Chinese localization, with his largest share of work in TUI and editor interaction; contributor to bilibili's Index-Translate.",
             "knowsAbout": [
+              "Open source contributions",
               "AI agent memory",
               "Retrieval systems",
+              "BM25 retrieval",
               "CJK text processing",
+              "MCP servers",
               "AIGC",
               "Vibe Coding",
               "Rust",
               "Python",
               "TypeScript",
               "Java",
+              "SQLite",
               "Visual novel engines",
-              "Worldbuilding",
-              "FPS games",
-              "Galgame",
-              "Lovecraftian horror",
-              "Occultism",
-              "Theology",
-              "Religious Studies",
-              "Open source contributions",
-              "Translation and documentation localization",
-              "BLACKSOULS",
-              "Blue Archive",
-              "Touhou Project"
+              "Technical documentation",
+              "Translation and documentation localization"
             ],
             "owns": [
               { "@id": "https://sparkofspike.github.io/#brain4agent" },
@@ -151,6 +145,35 @@
             "codeRepository": "https://github.com/SparkofSpike/CSExtensions",
             "programmingLanguage": "Java",
             "author": { "@id": "https://sparkofspike.github.io/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sparkofspike.github.io/#codewhale",
+            "name": "CodeWhale",
+            "description": "Open-source agent harness. Spike is a direct collaborator on the repository, alongside its founder. He owns the Chinese documentation: he single-handedly localized every zh-Hans doc under docs/zh_hans and built that directory's maintenance system, and every zh-Hans change must pass his review, enforced by the repository's required zh-hans-review status check. He initiated and led the documentation review and restructure as EPIC #5482, delivered across #5507, #5613, #5793, #6662 and #6663. His largest area of work is TUI and editor interaction: LaTeX math rendering (#4981), markdown quote rails (#5364), clipboard image paste (#7217, #7218), sub-agent checkpoint resumption (#5242), grapheme-safe keycap and emoji rendering (#4510, #5001) and streamed reasoning cells (#7137, #7452, #7455). Also state-root relocation, model catalog discovery and network fallbacks.",
+            "codeRepository": "https://github.com/codewhale-hq/Codewhale",
+            "author": { "@id": "https://sparkofspike.github.io/#person" },
+            "contributor": { "@id": "https://sparkofspike.github.io/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sparkofspike.github.io/#index-translate",
+            "name": "Index-Translate",
+            "description": "A multilingual translation-model family open-sourced by bilibili. Spike landed eleven merged fixes across its video-dub, extension, inference, demo, insttrans, meme, sandglass and nativelong modules (PRs #2 to #5 and #10 to #16).",
+            "codeRepository": "https://github.com/bilibili/Index-Translate",
+            "author": { "@id": "https://sparkofspike.github.io/#person" },
+            "contributor": { "@id": "https://sparkofspike.github.io/#person" }
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://sparkofspike.github.io/#contributions",
+            "name": "Open-source contributions by Spike",
+            "about": [
+              { "@id": "https://sparkofspike.github.io/#codewhale" },
+              { "@id": "https://sparkofspike.github.io/#index-translate" }
+            ],
+            "creator": { "@id": "https://sparkofspike.github.io/#person" },
+            "description": "Spike contributes code and Chinese documentation to CodeWhale as a core contributor (EPIC #5482 documentation localization; TUI and editor interaction), and landed eleven merged fixes in bilibili's Index-Translate. Brain4Agent has been accepted into awesome-agent-cortex, awesome-agent-memory and awesome-harness-engineering."
           },
           {
             "@type": "FAQPage",
@@ -216,10 +239,18 @@
               },
               {
                 "@type": "Question",
-                "name": "How can I tell whether an account on another platform is Spike's?",
+                "name": "What are Spike's main open-source contributions?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Look at the avatar. Spike rotates a small set of favourite characters across platforms: Leaf and Little Sister Alice from BLACKSOULS, Tachibana Nozomi from Blue Archive, Flandre Scarlet, Cirno and Rumia from Touhou Project, Chishima Mako from the visual novel 相思相爱洛丽塔, and Sion from eden*. An account wearing one of them is very likely his, though it is a heuristic rather than proof."
+                  "text": "Two tracks. His own: the projects on this page. Other people's: CodeWhale, where he led the documentation restructure and full Chinese localization, with his largest share of work in TUI and editor interaction; and bilibili's Index-Translate, where his fixes span most of its modules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Spike a maintainer or just a contributor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "He maintains his own projects. In CodeWhale he is a direct collaborator alongside the founder, and owns the Chinese documentation outright: he single-handedly localized every zh-Hans doc, built the docs/zh_hans maintenance system, and every change to it must pass his review — the repository enforces this with a required status check that only his review satisfies."
                 }
               },
               {
@@ -276,6 +307,7 @@
 
       <main>
         <section id="about">
+
           <p class="label">/ about</p>
           <h2>About</h2>
           <div class="card">
@@ -299,117 +331,16 @@
 
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
 
-        <section id="projects">
-          <p class="label">/ projects</p>
-          <h2>Projects</h2>
-          <div class="card">
-            <a class="proj" href="https://github.com/SparkofSpike/Brain4Agent" rel="noopener">
-              <div class="proj-head">
-                <span class="proj-name">Brain4Agent</span>
-                <span class="proj-badge">Featured</span>
-                <span class="proj-meta">Python · PyPI</span>
-              </div>
-              <p class="proj-desc">
-                Long-term memory for AI agents, built CJK-first. Every memory lives in a single
-                SQLite file and is retrieved by session. The core makes no model calls — retrieval
-                is BM25, so there is no API key, no accelerator, no cold start, and queries run in
-                single-digit milliseconds. Instead of a confidence score it reports
-                <em>evidence</em>: which question words the corpus never contained, and which ones a
-                given session lacked, leaving the judgement to the caller. Chinese works out of the
-                box via character bigrams, with Japanese, Korean and Vietnamese supported and tested.
-              </p>
-              <p class="proj-stack">SQLite · BM25 · MCP server · CJK bigrams</p>
-            </a>
-
-            <a class="proj" href="https://github.com/SparkofSpike/RuStory" rel="noopener">
-              <div class="proj-head">
-                <span class="proj-name">RuStory</span>
-                <span class="proj-meta">Rust</span>
-              </div>
-              <p class="proj-desc">
-                A Rust-native visual novel engine with composable gameplay. The narrative is the
-                warp and gameplay is the weft: adding a new gameplay system should mean weaving in
-                another thread, never tearing the cloth open. The whole design rests on one
-                falsifiable claim — adding a gameplay system does not change the narrative core —
-                and ships two systems as evidence, a timed choice and a multi-round quiz. Playable
-                today: branching choices, save/load including mid-system gameplay state, rollback to
-                the last decision, and music with fades.
-              </p>
-              <p class="proj-stack">Rust · crate workspace · visual novel engine</p>
-            </a>
-
-            <a class="proj" href="https://github.com/SparkofSpike/Sh1Zuku_Translate" rel="noopener">
-              <div class="proj-head">
-                <span class="proj-name">Sh1Zuku_Translate</span>
-                <span class="proj-meta">Java</span>
-              </div>
-              <p class="proj-desc">
-                An AI novel translation tool: DeepSeek handles the translation, PaddleOCR reads text
-                out of images, and deployment is automated end to end with a built-in CI/CD pipeline.
-                Built for the long Japanese and Chinese web-novel volumes that no one wants to
-                retype by hand.
-              </p>
-              <p class="proj-stack">Java · DeepSeek · PaddleOCR · CI/CD</p>
-            </a>
-
-            <a class="proj" href="https://github.com/SparkofSpike/CSExtensions" rel="noopener">
-              <div class="proj-head">
-                <span class="proj-name">CSExtensions</span>
-                <span class="proj-meta">Java</span>
-              </div>
-              <p class="proj-desc">
-                A CrackShot expansion for Minecraft servers: weapon accessories, projectile trails,
-                projectile behaviour overrides, and MythicMobs triggers. Written in one long sitting
-                and left in the state it deserved — it works, and the documentation lost the fight.
-              </p>
-              <p class="proj-stack">Java · CrackShot · MythicMobs</p>
-            </a>
-
-            <p style="margin-top: 18px; font-size: 13.5px; color: var(--t3);">
-              Everything else, forks included:
-              <a href="https://github.com/SparkofSpike">github.com/SparkofSpike</a>
-            </p>
-          </div>
-        </section>
-
-        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
-
-        <section id="writing">
-          <p class="label">/ writing</p>
-          <h2>Writing</h2>
-          <div class="card">
-            <a class="proj" href="/blog/localization-and-codewhale-en.html">
-              <div class="proj-head">
-                <span class="proj-name">Me, Localization, and CodeWhale</span>
-                <span class="proj-meta">2026-12-10</span>
-              </div>
-              <p class="proj-desc">
-                What years of translating comics, games and novels taught me about the difference
-                between translation and localization — and how a rough little terminal project
-                pulled me back into open source after one bad pull request convinced me to quit it.
-              </p>
-            </a>
-
-            <p style="margin-top: 18px; font-size: 13.5px; color: var(--t3);">
-              Everything else:
-              <a href="/blog/">the blog</a>
-            </p>
-          </div>
-        </section>
-
-        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
-
         <section id="contributions">
+
           <p class="label">/ open source</p>
           <h2>Contributions</h2>
 
           <div class="card">
             <p style="margin-bottom: 24px;">
-              <strong>CodeWhale</strong> — a core contributor, and one of its most active ones by
-              commit count. Work has landed two ways: through direct merges, and through upstream
-              <em>harvesting</em>, where a closed pull request's commits are re-landed on main
-              separately rather than merged through the PR. In this repository the second path is
-              routine: a closed PR here does not mean rejected work.
+              <strong>CodeWhale</strong> — a direct collaborator alongside the founder, and the owner of its
+              Chinese documentation: every zh-Hans doc, the system that maintains them, and the
+              review that every zh-Hans change must pass.
             </p>
 
             <div class="topic">
@@ -454,6 +385,33 @@
                 (<a href="https://github.com/codewhale-hq/Codewhale/pull/7137">#7137</a>,
                 <a href="https://github.com/codewhale-hq/Codewhale/pull/7452">#7452</a>,
                 <a href="https://github.com/codewhale-hq/Codewhale/pull/7455">#7455</a>).
+              </p>
+            </div>
+
+            <div class="topic">
+              <div class="topic-head">
+                <span class="topic-name">CodeWhale — TUI refactoring</span>
+              </div>
+              <p>
+                Breaking a monolithic TUI apart rather than patching around it. Modules became
+                crates: session persistence into <code>codewhale-tui-persistence</code>
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7871">#7871</a>),
+                clipboard handling into <code>codewhale-tui-clipboard</code>
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7869">#7869</a>),
+                integrations and support into <code>codewhale-tui-support</code>
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7866">#7866</a>).
+                The test target broke up the same way — plugin, provider and skill tests out of
+                the lib target
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7876">#7876</a>),
+                exec/telemetry tests into the integration harness
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7877">#7877</a>),
+                config-stay into its own harness
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7878">#7878</a>).
+                Alongside those: duplicated <code>url_encode</code> removed and UTF-8 truncation
+                boundaries pinned
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/6661">#6661</a>), and
+                git-status probes made single-flight
+                (<a href="https://github.com/codewhale-hq/Codewhale/pull/7814">#7814</a>).
               </p>
             </div>
 
@@ -555,7 +513,110 @@
 
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
 
+        <section id="projects">
+
+          <p class="label">/ projects</p>
+          <h2>Projects</h2>
+          <div class="card">
+            <a class="proj" href="https://github.com/SparkofSpike/Brain4Agent" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">Brain4Agent</span>
+                <span class="proj-badge">Featured</span>
+                <span class="proj-meta">Python · PyPI</span>
+              </div>
+              <p class="proj-desc">
+                Long-term memory for AI agents, built CJK-first. Every memory lives in a single
+                SQLite file and is retrieved by session. The core makes no model calls — retrieval
+                is BM25, so there is no API key, no accelerator, no cold start, and queries run in
+                single-digit milliseconds. Instead of a confidence score it reports
+                <em>evidence</em>: which question words the corpus never contained, and which ones a
+                given session lacked, leaving the judgement to the caller. Chinese works out of the
+                box via character bigrams, with Japanese, Korean and Vietnamese supported and tested.
+              </p>
+              <p class="proj-stack">SQLite · BM25 · MCP server · CJK bigrams</p>
+            </a>
+
+            <a class="proj" href="https://github.com/SparkofSpike/RuStory" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">RuStory</span>
+                <span class="proj-meta">Rust</span>
+              </div>
+              <p class="proj-desc">
+                A Rust-native visual novel engine with composable gameplay. The narrative is the
+                warp and gameplay is the weft: adding a new gameplay system should mean weaving in
+                another thread, never tearing the cloth open. The whole design rests on one
+                falsifiable claim — adding a gameplay system does not change the narrative core —
+                and ships two systems as evidence, a timed choice and a multi-round quiz. Playable
+                today: branching choices, save/load including mid-system gameplay state, rollback to
+                the last decision, and music with fades.
+              </p>
+              <p class="proj-stack">Rust · crate workspace · visual novel engine</p>
+            </a>
+
+            <a class="proj" href="https://github.com/SparkofSpike/Sh1Zuku_Translate" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">Sh1Zuku_Translate</span>
+                <span class="proj-meta">Java</span>
+              </div>
+              <p class="proj-desc">
+                An AI novel translation tool: DeepSeek handles the translation, PaddleOCR reads text
+                out of images, and deployment is automated end to end with a built-in CI/CD pipeline.
+                Built for the long Japanese and Chinese web-novel volumes that no one wants to
+                retype by hand.
+              </p>
+              <p class="proj-stack">Java · DeepSeek · PaddleOCR · CI/CD</p>
+            </a>
+
+            <a class="proj" href="https://github.com/SparkofSpike/CSExtensions" rel="noopener">
+              <div class="proj-head">
+                <span class="proj-name">CSExtensions</span>
+                <span class="proj-meta">Java</span>
+              </div>
+              <p class="proj-desc">
+                A CrackShot expansion for Minecraft servers: weapon accessories, projectile trails,
+                projectile behaviour overrides, and MythicMobs triggers. Written in one long sitting
+                and left in the state it deserved — it works, and the documentation lost the fight.
+              </p>
+              <p class="proj-stack">Java · CrackShot · MythicMobs</p>
+            </a>
+
+            <p style="margin-top: 18px; font-size: 13.5px; color: var(--t3);">
+              Everything else, forks included:
+              <a href="https://github.com/SparkofSpike">github.com/SparkofSpike</a>
+            </p>
+          </div>
+        </section>
+
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <section id="writing">
+
+          <p class="label">/ writing</p>
+          <h2>Writing</h2>
+          <div class="card">
+            <a class="proj" href="/blog/localization-and-codewhale-en.html">
+              <div class="proj-head">
+                <span class="proj-name">Me, Localization, and CodeWhale</span>
+                <span class="proj-meta">2026-12-10</span>
+              </div>
+              <p class="proj-desc">
+                What years of translating comics, games and novels taught me about the difference
+                between translation and localization — and how a rough little terminal project
+                pulled me back into open source after one bad pull request convinced me to quit it.
+              </p>
+            </a>
+
+            <p style="margin-top: 18px; font-size: 13.5px; color: var(--t3);">
+              Everything else:
+              <a href="/blog/">the blog</a>
+            </p>
+          </div>
+        </section>
+
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+
         <section id="faq">
+
           <p class="label">/ faq</p>
           <h2>FAQ</h2>
           <div class="card">
@@ -609,9 +670,16 @@
             </details>
 
             <details class="faq-item">
-              <summary>How can I tell whether an account elsewhere is really yours?</summary>
+              <summary>What are Spike's main open-source contributions?</summary>
               <div class="faq-body">
-                <p>Look at the avatar. I rotate a small set of favourite characters: Leaf (リィフ) and Little Sister Alice (妹アリス) from <em>BLACKSOULS</em>, Tachibana Nozomi (橘ノゾミ) from <em>Blue Archive</em>, Flandre Scarlet (フランドール・スカーレット), Cirno (チルノ) and Rumia (ルーミア) from <em>Touhou Project</em>, Chishima Mako (千島まこ) from <em>Soushisouai Lolita</em>, and Sion (シオン) from <em>eden*</em>. An account wearing one of them is very likely mine — a heuristic, not proof.</p>
+                <p>Two tracks. <strong>His own</strong>: the projects on this page. <strong>Other people's</strong>: CodeWhale, where he led the documentation restructure and full Chinese localization, and his largest share of work sits in TUI and editor interaction; and bilibili's Index-Translate, where his fixes span most of its modules.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is Spike a maintainer or just a contributor?</summary>
+              <div class="faq-body">
+                <p>He maintains his own projects. In CodeWhale he is a direct collaborator alongside the founder, and owns the Chinese documentation outright: he single-handedly localized every zh-Hans doc, built the <code>docs/zh_hans</code> maintenance system, and every change to it must pass his review — the repository enforces this with a required status check that only his review satisfies.</p>
               </div>
             </details>
 
@@ -626,9 +694,8 @@
 
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
 
-        <section id="interests">
-          <p class="label">/ interests</p>
-          <h2>Interests &amp; Skills</h2>
+        <details class="hobby" id="interests">
+          <summary><span class="label">/ interests</span>Interests &amp; Skills <em class="hint">— the off-clock half</em></summary>
           <div class="card">
             <ul class="tags">
               <li>AI Memory</li>
@@ -661,13 +728,11 @@
               <li>Power Scaling</li>
             </ul>
           </div>
-        </section>
+        </details>
 
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
-
-        <section id="avatar">
-          <p class="label">/ avatar</p>
-          <h2>How to Tell It's Me</h2>
+        <details class="hobby" id="avatar">
+          <summary><span class="label">/ avatar</span>How to Tell It's Me <em class="hint">— and the rest of what I do off the clock</em></summary>
           <div class="card">
             <p style="margin-bottom: 22px;">
               Want to check whether an account on some social platform really is mine? Look at the
@@ -700,7 +765,7 @@
             </div>
 
             <div class="cast-group">
-              <div class="cast-src">Soushisouai Lolita</div>
+              <div class="cast-src">Soushisouai Lolita · 相思相爱洛丽塔</div>
               <div class="cast-grid">
                 <div class="cast"><b lang="en">Chishima Mako</b><em lang="ja">千島まこ</em></div>
               </div>
@@ -718,11 +783,12 @@
               that is the official Latin form.
             </p>
           </div>
-        </section>
+        </details>
 
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
 
         <section id="find-me">
+
           <p class="label">/ connect</p>
           <h2>Find Me</h2>
           <div class="card">
@@ -733,7 +799,7 @@
             </ul>
           </div>
         </section>
-      </main>
+</main>
 
       <a class="legacy" href="/legacy.html">
         Prefer the animated version? Open the interactive edition

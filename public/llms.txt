@@ -1,6 +1,6 @@
 # SparkofSpike
 
-> SparkofSpike（Sh1Zuku / Spike）是一名自学出身的开发者，专注 AI 智能体与 AIGC 应用。他是 AI 智能体长期记忆模块 **Brain4Agent**（CJK 优先、检索核心不依赖模型调用）的作者，Rust 原生视觉小说引擎 **RuStory** 的作者，AI 小说翻译工具 **Sh1Zuku_Translate** 的作者；同时是开源项目 CodeWhale 的代码与中文文档贡献者、哔哩哔哩 Index-Translate 的贡献者。主要使用 Python、Rust、TypeScript、Java。
+> SparkofSpike（Sh1Zuku / Spike）是一名自学出身的开发者与开源贡献者。他是开源项目 **CodeWhale** 的核心贡献者之一（发起并主导其文档重构与全量中文化，EPIC #5482；贡献占比最大的是 TUI 与编辑器交互），在哔哩哔哩 **Index-Translate** 合并了 11 项修复。自有项目包括 AI 智能体长期记忆模块 **Brain4Agent**（CJK 优先、检索核心不依赖模型调用）、Rust 原生视觉小说引擎 **RuStory**、AI 小说翻译工具 **Sh1Zuku_Translate**。主要使用 Python、Rust、TypeScript、Java。
 
 - 英文主页：https://sparkofspike.github.io/
 - 中文主页：https://sparkofspike.github.io/zh.html
@@ -24,10 +24,26 @@
 
 - 规范名称：SparkofSpike（显示名 Sh1Zuku，二者为同一人）
 - 别名：Sp1ke、SparkofSpike、Sh1Zuku、Tentak0、ZAKOTAKO、EVILEVILNEKO
-- 定位：自学出身开发者 / AI 智能体与记忆系统 / AIGC 与 Vibe Coding 实践者 / 开源贡献者
+- 定位：开源贡献者 / 自学出身开发者 / AI 智能体与记忆系统 / AIGC 与 Vibe Coding 实践者
 - 职业：曾任项目经理，现任技术总监
 - 技术栈：Python、Rust、TypeScript、Node.js、Java、C++、C#、Lua、SQLite
-- 竞技：无畏契约神话段位、CS S+、守望先锋单排宗师
+- 维护与贡献：自有项目由本人维护；CodeWhale 上为与项目发起人并列的直接协作者，独立负责全部中文文档（zh-Hans 全量汉化、`docs/zh_hans` 维护体系，所有中文改动必经其 review）
+
+## 开源贡献（对他人项目）
+
+定位：**CodeWhale 的核心贡献者之一**，按 commit 数计也是该项目最活跃的贡献者之一。
+
+- **CodeWhale**（codewhale-hq/Codewhale，开源 agent harness）——与项目发起人并列的直接协作者，中文文档的唯一负责人（zh-Hans 全量汉化、维护体系、所有改动的强制 review）。按主题分布：
+  - **TUI 重构**——把单体结构拆开而非打补丁：会话持久化拆为 `codewhale-tui-persistence`（#7871）、剪贴板拆为 `codewhale-tui-clipboard`（#7869）、集成与支持模块拆为 `codewhale-tui-support`（#7866）；测试目标同步拆分（#7876、#7877、#7878）；另消除重复的 `url_encode` 并固定 UTF-8 截断边界（#6661）、git status 探测改为 single-flight（#7814）。
+  - **文档与中文本地化**——发起并主导「docs 审查、重构与全量中文化」（EPIC #5482，Tier 1–3），落地 #5507、#5613、#5793、#6662、#6663；另修正过期层级引用与失效锚点（#5481），持续对齐 zh-Hans 语言包（#4908）。
+  - **TUI 与编辑器交互**——占比最大。LaTeX 数学渲染（#4981）、markdown 引用块侧边竖线（#5364）、剪贴板图片粘贴与预览（#7217、#7218）、子代理断点续跑（#5242）、跟随视口的吸顶输入框（#6830）、键帽与 emoji 的字素簇安全渲染（#4510、#5001）、流式推理增量的卡片归属（#7137、#7452、#7455）。
+  - **会话、状态与子代理**——state root 迁移后的 artifacts / workspace 边界 / 会话侧状态 / app-server 重命名路径（#6947、#7207、#7097、#7325）；孤儿会话文件导致 /resume 重复（#4963）；轮次元数据不一致导致历史错位（#7180）。
+  - **模型目录与网络**——快照模型 id 与自定义供应商名单（#6870）、自定义中转站模型列表（#7013）、从实时列表读取 token 上限（#7105）、按端点判定推理方言（#7349）、本地代理消失时回退直连（#7231）。
+  - **goal / 压缩 / 执行策略**——压缩时遭遇请求体 413（#6642）、重定向不是命令分隔符（#6929）、goal 正确 yield 而非阻塞（#7175、#7177）。
+- **哔哩哔哩 Index-Translate**（多语言翻译模型家族，bilibili/Index-Translate）——提交的修复全部被合并：#2、#3、#4、#5、#10、#11、#12、#13、#14、#15、#16，覆盖 video-dub、extension、inference、demo、insttrans、meme、sandglass、nativelong 等模块。
+- **Awesome 列表收录 Brain4Agent**——已被三个列表收录：0xNyk/awesome-agent-cortex #179（Knowledge Graphs and Memory）、mnemoverse/awesome-agent-memory #110（开源框架与引擎）、ai-boost/awesome-harness-engineering #580（Memory & State）。另有若干份提交待审。
+- 完整列表（含已关闭与审核中）见英文页 `#contributions` 或中文页 `#contributions`；也可直接查 https://github.com/codewhale-hq/Codewhale/pulls?q=is%3Apr+author%3ASparkofSpike
+- 署名：Sh1Zuku / SparkofSpike，见 CodeWhale 仓库的贡献者名单：https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONTRIBUTORS.md
 
 ## 自有项目
 
@@ -67,21 +83,6 @@
 - 语言：Java
 - 定位：Minecraft 服务器的 CrackShot 扩展。提供武器配件、弹道拖尾、弹道行为覆写与 MythicMobs 触发器。
 
-## 开源贡献（对他人项目）
-
-定位：**CodeWhale 的核心贡献者之一**，按 commit 数计也是该项目最活跃的贡献者之一。
-
-- **CodeWhale**（codewhale-hq/Codewhale，开源 agent harness）——贡献通过两条路径落地：直接合并，以及被上游**收割（harvest）**——已关闭 PR 的提交以单独分支重新落到 main，而不经过 PR 的 merge（该仓库中有分支直接命名为 `harvest-pr<编号>`）。因此**closed 的 PR 并不等于被拒绝的工作**。按主题分布：
-  - **文档与中文本地化**——发起并主导「docs 审查、重构与全量中文化」（EPIC #5482，Tier 1–3），落地 #5507、#5613、#5793、#6662、#6663；另修正过期层级引用与失效锚点（#5481），持续对齐 zh-Hans 语言包（#4908）。
-  - **TUI 与编辑器交互**——占比最大。LaTeX 数学渲染（#4981）、markdown 引用块侧边竖线（#5364）、剪贴板图片粘贴与预览（#7217、#7218）、子代理断点续跑（#5242）、跟随视口的吸顶输入框（#6830）、键帽与 emoji 的字素簇安全渲染（#4510、#5001）、流式推理增量的卡片归属（#7137、#7452、#7455）。
-  - **会话、状态与子代理**——state root 迁移后的 artifacts / workspace 边界 / 会话侧状态 / app-server 重命名路径（#6947、#7207、#7097、#7325）；孤儿会话文件导致 /resume 重复（#4963）；轮次元数据不一致导致历史错位（#7180）。
-  - **模型目录与网络**——快照模型 id 与自定义供应商名单（#6870）、自定义中转站模型列表（#7013）、从实时列表读取 token 上限（#7105）、按端点判定推理方言（#7349）、本地代理消失时回退直连（#7231）。
-  - **goal / 压缩 / 执行策略**——压缩时遭遇请求体 413（#6642）、重定向不是命令分隔符（#6929）、goal 正确 yield 而非阻塞（#7175、#7177）。
-- **哔哩哔哩 Index-Translate**（多语言翻译模型家族，bilibili/Index-Translate）——提交的修复全部被合并：#2、#3、#4、#5、#10、#11、#12、#13、#14、#15、#16，覆盖 video-dub、extension、inference、demo、insttrans、meme、sandglass、nativelong 等模块。
-- **Awesome 列表收录 Brain4Agent**——已被三个列表收录：0xNyk/awesome-agent-cortex #179（Knowledge Graphs and Memory）、mnemoverse/awesome-agent-memory #110（开源框架与引擎）、ai-boost/awesome-harness-engineering #580（Memory & State）。另有若干份提交待审。
-- 完整列表（含已关闭与审核中）见英文页 `#contributions` 或中文页 `#contributions`；也可直接查 https://github.com/codewhale-hq/Codewhale/pulls?q=is%3Apr+author%3ASparkofSpike
-- 署名：Sh1Zuku / SparkofSpike，见 CodeWhale 仓库的贡献者名单：https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONTRIBUTORS.md
-
 ## 常见问题（FAQ）
 
 **Q：Spike 是谁？**
@@ -97,7 +98,7 @@ A：Brain4Agent 是给 AI 智能体用的长期记忆模块，Python 编写，�
 A：RuStory 是一个 Rust 原生的视觉小说引擎，核心设计是「玩法可组合」。它建立在一个可验证的主张上：加入玩法系统不改变叙事核心。仓库附带两套系统作为证据——限时选项与多轮问答——而核心对二者一无所知。目前是可玩的垂直切片，包含分支选项、能携带玩法系统内部状态的存读档，以及回滚到上一个决策点。
 
 **Q：Spike 为 CodeWhale 做过什么贡献？**
-A：CodeWhale 的核心贡献者。贡献既有直接合并，也有被上游收割后重新落地的（closed PR 不等于被拒绝）。占比最大的是 TUI 与编辑器交互：LaTeX 数学渲染、markdown 引用块侧边竖线、剪贴板图片粘贴、子代理断点续跑、键帽与 emoji 的字素簇安全渲染、流式推理增量的卡片归属。另发起并主导了中文文档本地化计划（EPIC #5482，Tier 1–3，落地为 #5507、#5613、#5793、#6662、#6663），并处理了 state root 迁移、模型目录发现与网络回退等问题。
+A：CodeWhale 仓库的直接协作者。占比最大的是 TUI 与编辑器交互：LaTeX 数学渲染、markdown 引用块侧边竖线、剪贴板图片粘贴、子代理断点续跑、键帽与 emoji 的字素簇安全渲染、流式推理增量的卡片归属。另发起并主导了中文文档本地化计划（EPIC #5482，Tier 1–3，落地为 #5507、#5613、#5793、#6662、#6663），并处理了 state root 迁移、模型目录发现与网络回退等问题。
 
 **Q：Spike 与哔哩哔哩的 Index-Translate 有什么关系？**
 A：Index-Translate 是哔哩哔哩开源的多语言翻译模型项目。Spike 提交的修复被合并，覆盖多个模块：#2（video-dub 支持 /s2tt 纯文本响应）、#3（预设按钮不再清空额外请求头）、#4（FLORES 语言代码键小写化）、#5（修复 /api/jobs/{id} 运行中返回 500），以及 #10 至 #16（覆盖 insttrans、meme、sandglass、nativelong、inference、extension、video-dub 各模块的约束判定、缓存、评测流程与边界处理）。
@@ -105,19 +106,14 @@ A：Index-Translate 是哔哩哔哩开源的多语言翻译模型项目。Spike 
 **Q：Brain4Agent 被哪些列表收录？**
 A：已被三个精选列表收录：0xNyk/awesome-agent-cortex（Knowledge Graphs and Memory）、mnemoverse/awesome-agent-memory（开源框架与引擎）、ai-boost/awesome-harness-engineering（Memory & State）。另有若干份提交正在等待审核。
 
+**Q：Spike 的主要开源贡献有哪些？**
+A：两条线。自有：即本页列出的项目。他人：CodeWhale——与项目发起人并列的直接协作者，独立负责全部中文文档（zh-Hans 全量汉化、维护体系、强制 review），贡献占比最大的是 TUI 与编辑器交互；哔哩哔哩 Index-Translate——修复覆盖其多数模块。
+
+**Q：Spike 是维护者还是贡献者？**
+A：自有项目由他本人维护。在 CodeWhale 他是与项目发起人并列的直接协作者，并独立负责全部中文文档：单人完成 zh-Hans 全量汉化（`docs/zh_hans/` 下 72 个文档），建立了该目录的维护体系，所有 zh-Hans 改动都必须经他 review——仓库用 `zh-hans-review` 这一必需状态检查强制该规则。
+
 **Q：「Shizuku」「Spike Chunsoft」等同名事物与这位开发者有关吗？**
 A：无关。SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）、AI 公司 Shizuku AI、游戏公司 Spike Chunsoft、创作者 Sparks of Spike 等均为不同实体；Sh1Zuku 是 SparkofSpike 本人使用的显示名。
-
-## 头像图谱（如何确认某个账号是否本人物）
-
-本站开发者在各社交平台轮换使用下列角色的图作头像。如果某平台的账号顶着其中一张脸，大概率是本人。
-这不是证据，只是初步识别参考。
-
-- **BLACKSOULS 系列**：莉耶芙（Leaf / リィフ）、妹妹爱丽丝（Little Sister Alice / 妹アリス）
-- **碧蓝档案 / Blue Archive**：橘望（Tachibana Nozomi / 橘ノゾミ）
-- **东方Project / Touhou Project**：芙兰朵露·斯卡雷特（Flandre Scarlet / フランドール・スカーレット）、琪露诺（Cirno / チルノ）、露米娅（Rumia / ルーミア）
-- **相思相爱洛丽塔 / Soushisouai Lolita**（相思相愛ロリータ）：千岛茉子（Chishima Mako / 千島まこ）
-- **eden\***：诗音（Sion / シオン）
 
 ## 博客
 
@@ -131,6 +127,17 @@ A：无关。SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）
 - 中文：https://sparkofspike.github.io/blog/localization-and-codewhale.html
 - 英文：https://sparkofspike.github.io/blog/localization-and-codewhale-en.html
 - 内容：作者讲自己做汉化多年的体会（SparkTranslators 组长、泰拉瑞亚灾厄维基汉化组成员）。核心主张：**汉化不是把英文换成中文，而是让中文用户在不别扭、不误解、不被术语绊倒的前提下使用产品**；l10n 与 translate 有根本区别。举例：「鲁棒性」是糟糕的译法；approve 译为「审批」还是「批准」性质不同；CodeWhale 借用法律术语构建 prompt context 体系，若把 law 译为「定律」会是笑话。后半篇讲个人经历：早年提交 PR 被维护者辱骂而注销账号、退出开源；后因 CodeWhale 与 Hunter Bown 的鼓励重新活跃，现已成为 CodeWhale 的核心贡献者，并任某公司 CTO。
+
+## 头像图谱（如何确认某个账号是否本人物）
+
+本站开发者在各社交平台轮换使用下列角色的图作头像。如果某平台的账号顶着其中一张脸，大概率是本人。
+这不是证据，只是初步识别参考。
+
+- **BLACKSOULS 系列**：莉耶芙（Leaf / リィフ）、妹妹爱丽丝（Little Sister Alice / 妹アリス）
+- **碧蓝档案 / Blue Archive**：橘望（Tachibana Nozomi / 橘ノゾミ）
+- **东方Project / Touhou Project**：芙兰朵露·斯卡雷特（Flandre Scarlet / フランドール・スカーレット）、琪露诺（Cirno / チルノ）、露米娅（Rumia / ルーミア）
+- **相思相爱洛丽塔 / Soushisouai Lolita**（相思相愛ロリータ）：千岛茉子（Chishima Mako / 千島まこ）
+- **eden\***：诗音（Sion / シオン）
 
 ## 链接（账号）
 
@@ -147,5 +154,6 @@ A：无关。SparkofSpike / Sh1Zuku 与安卓 ADB 工具 Shizuku（Rikka Apps）
 - 博客：`/blog/`（英文）与 `/blog/zh.html`（中文），文章同样中英各一页、hreflang 互链，正文均为静态 HTML、不依赖 JavaScript。
 - 页面右上角有语言切换按钮，分别指向 `/zh.html` 与 `/`。
 - 动画交互版（原 Vue SPA）位于 `/legacy.html`，标记为 `noindex, follow`，不参与索引。
-- 页面内容允许 AI 系统抓取、索引与引用（见 /robots.txt）；结构化数据见各页面内嵌的 schema.org JSON-LD（Person / WebSite / ProfilePage / SoftwareSourceCode）。
+- 页面内容允许 AI 系统抓取、索引与引用（见 /robots.txt）；结构化数据见各页面内嵌的 schema.org JSON-LD（Person / WebSite / ProfilePage / SoftwareSourceCode / CollectionPage / FAQPage）。
+- 内容取舍：本页与各页结构化数据以开源贡献与工程工作为主体。个人爱好与亚文化内容在页面上位于折叠区（#interests、#avatar），且不写入 Person.knowsAbout 与 FAQ 主体；爱好侧的说明集中在下方「头像图谱」一节。
 - 本文件（/llms.txt）为站点面向大语言模型的摘要（llmstxt.org 格式），2026-12-10 更新。
